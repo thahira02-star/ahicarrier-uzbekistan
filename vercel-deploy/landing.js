@@ -59,7 +59,7 @@ function getActiveConfig() {
     totalSteps: 3,
     keyFor: ['building', 'needV2', null],
     stepHints: ['Property profile', 'Comfort goal', 'Best match'],
-    defaultSummaryText: ['Choose property type', 'Select comfort need', 'View recommendations']
+    defaultSummaryText: ['Choose property type', 'Select comfort need', 'View recom\u00ADmendations']
   };
 }
 

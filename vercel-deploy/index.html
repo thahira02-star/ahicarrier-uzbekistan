@@ -3500,12 +3500,15 @@
       .finder-rail.is-v2 {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 6px;
+        align-items: stretch;
       }
 
       .finder-summary-item {
         flex-direction: column;
         align-items: flex-start;
-        padding: 8px;
+        justify-content: flex-start;
+        height: 100%;
+        padding: 10px 8px;
         gap: 6px;
       }
 
@@ -3524,12 +3527,20 @@
         text-overflow: clip;
       }
 
+      .finder-summary-text {
+        width: 100%;
+        min-width: 0;
+      }
+
       .finder-summary-val {
-        font-size: 11px;
+        font-size: 10px;
         line-height: 1.25;
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
+        hyphens: manual;
+        -webkit-hyphens: manual;
+        overflow-wrap: normal;
       }
 
       .opts,
@@ -3597,6 +3608,32 @@
       .finder-stage-wrap.is-v4 .selector,
       .selector {
         padding: 18px 14px;
+      }
+
+      .result-header {
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .result-box h3 {
+        font-size: 18px;
+        line-height: 1.25;
+      }
+
+      .result-muted {
+        font-size: 13px;
+        margin-bottom: 14px;
+      }
+
+      .result-media {
+        min-height: 130px;
+        height: 130px;
+      }
+
+      .result-body {
+        padding: 14px;
+        gap: 10px;
       }
 
       .result-actions {
@@ -3799,8 +3836,20 @@
         gap: 6px;
       }
 
+      .finder-stage-wrap.is-v3,
+      .finder-stage-wrap.is-v4 {
+        padding: 10px;
+      }
+
+      .finder-stage-wrap.is-v1 .selector,
+      .finder-stage-wrap.is-v3 .selector,
+      .finder-stage-wrap.is-v4 .selector,
+      .selector {
+        padding: 14px 12px;
+      }
+
       .finder-summary-item {
-        padding: 8px;
+        padding: 10px 8px;
         gap: 6px;
       }
 
@@ -3811,17 +3860,151 @@
       }
 
       .finder-summary-label {
-        font-size: 8.5px;
+        font-size: 8px;
         letter-spacing: 0.02em;
       }
 
       .finder-summary-val {
+        font-size: 9.5px;
+      }
+
+      .opts,
+      .finder-stage-wrap.is-v4 .opts {
+        gap: 8px;
+      }
+
+      .opt,
+      .finder-stage-wrap.is-v4 .opt {
+        min-height: 94px;
+        padding: 10px;
+        gap: 6px;
+      }
+
+      .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v4 .opt[aria-pressed="true"] {
+        padding: 9px;
+      }
+
+      .opt-title {
+        font-size: 12.5px;
+        padding-right: 16px;
+      }
+
+      .opt-desc {
         font-size: 11px;
+      }
+
+      .result-box {
+        background-color: var(--color-tertiary);
+        border: 1px solid #e2e8f0;
+        border-radius: var(--card-radius);
+        padding: 16px 14px;
+      }
+
+      .result-header {
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .result-box h3 {
+        font-size: 14.5px;
+        line-height: 1.25;
+      }
+
+      .result-badge {
+        flex-shrink: 0;
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .result-muted {
+        font-size: 13px;
+        line-height: 1.45;
+        margin-bottom: 14px;
+      }
+
+      .result-media {
+        min-height: 165px;
+        height: 165px;
+      }
+
+      .result-body {
+        padding: 14px 16px;
+        gap: 8px;
+      }
+
+      .result strong {
+        font-size: 17px;
+      }
+
+      .result-spec {
+        font-size: 12px;
+      }
+
+      .utility-bar {
+        font-size: 11.5px;
+        padding: 7px 0;
+      }
+
+      .utility-left {
+        gap: 8px;
+      }
+
+      .main-nav {
+        height: 60px;
+      }
+
+      .nav-logo img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .hero {
+        min-height: 340px;
+        padding: 28px 0;
+      }
+
+      .hero-actions {
+        gap: 10px;
+      }
+
+      .hero-actions .btn {
+        height: 44px;
+      }
+
+      .browse-card-body {
+        padding: 14px;
+      }
+
+      .viessmann-banner {
+        padding: 20px 14px;
+        gap: 14px;
+      }
+
+      .services-panel {
+        padding: 14px;
+        gap: 16px;
+      }
+
+      .service-card {
+        padding: 16px;
       }
 
       .stats-grid {
         grid-template-columns: 1fr;
         gap: 20px;
+      }
+
+      .floating-actions {
+        right: 12px;
+        bottom: 12px;
+      }
+
+      .floating-btn {
+        width: 42px;
+        height: 42px;
       }
     }
   </style>
@@ -4247,7 +4430,7 @@
                       <span class="finder-summary-num">3</span>
                       <span class="finder-summary-text">
                         <span class="finder-summary-label" id="summaryLabel3">Best match</span>
-                        <span class="finder-summary-val" id="summaryVal3">View recommendations</span>
+                        <span class="finder-summary-val" id="summaryVal3">View recom&shy;mendations</span>
                       </span>
                     </button>
                     <span class="finder-rail-progress" id="finderRailProgress" aria-hidden="true"></span>
