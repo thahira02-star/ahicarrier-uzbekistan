@@ -1072,6 +1072,14 @@
       color: #475569;
     }
 
+    .result-carousel {
+      position: relative;
+    }
+
+    .result-arrow {
+      display: none;
+    }
+
     .result-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2187,20 +2195,35 @@
     }
 
     .browse-card-media {
+      position: relative;
       aspect-ratio: 4 / 3;
       width: 100%;
+      padding: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: var(--space-md);
       border: 0 none;
+      border-bottom: 1px solid #eef2f6;
       box-shadow: none;
-      background: repeating-linear-gradient(45deg,
-          var(--color-neutral) 0,
-          var(--color-neutral) 12px,
-          #ebeff5 12px,
-          #ebeff5 24px);
+      background: #f8fafc;
+    }
+
+    .browse-card-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 28, 0.03) 0%, rgba(13, 18, 28, 0.14) 100%);
+      pointer-events: none;
+    }
+
+    .browse-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
     }
 
     .browse-card-media-icon {
@@ -3228,8 +3251,46 @@
         right: -18px;
       }
 
+      .finder-summary-item {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .finder-summary-num {
+        width: 24px;
+        height: 24px;
+        font-size: 11px;
+      }
+
+      .finder-summary-label {
+        font-size: 10px;
+      }
+
+      .finder-summary-val {
+        font-size: 11.5px;
+        line-height: 1.25;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+      }
+
       .opts {
         grid-template-columns: repeat(2, 1fr);
+      }
+
+      .opt,
+      .finder-stage-wrap.is-v1 .opt,
+      .finder-stage-wrap.is-v3 .opt,
+      .finder-stage-wrap.is-v4 .opt {
+        min-height: 108px;
+        padding: 14px;
+      }
+
+      .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v1 .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v3 .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v4 .opt[aria-pressed="true"] {
+        padding: 13px;
       }
 
       .finder-stage-wrap.is-v3,
@@ -3505,102 +3566,113 @@
 
       .finder-summary-item {
         flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
         height: 100%;
-        padding: 10px 8px;
+        padding: 10px 6px;
         gap: 6px;
       }
 
       .finder-summary-num {
-        width: 20px;
-        height: 20px;
-        font-size: 10px;
+        width: 22px;
+        height: 22px;
+        font-size: 11px;
       }
 
       .finder-summary-label {
-        font-size: 9px;
-        letter-spacing: 0.02em;
+        font-size: 10px;
+        letter-spacing: 0.03em;
         line-height: 1.25;
+        color: var(--color-secondary);
         white-space: normal;
         overflow: visible;
         text-overflow: clip;
+      }
+
+      .finder-summary-item.active .finder-summary-label {
+        color: var(--color-primary);
       }
 
       .finder-summary-text {
         width: 100%;
         min-width: 0;
+        align-items: center;
       }
 
       .finder-summary-val {
-        font-size: 10px;
-        line-height: 1.25;
-        white-space: normal;
-        overflow: visible;
-        text-overflow: clip;
-        hyphens: manual;
-        -webkit-hyphens: manual;
-        overflow-wrap: normal;
+        display: none;
       }
 
       .opts,
+      .finder-stage-wrap.is-v1 .opts,
+      .finder-stage-wrap.is-v3 .opts,
       .finder-stage-wrap.is-v4 .opts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-      }
-
-      .opt,
-      .finder-stage-wrap.is-v4 .opt {
-        min-height: 104px;
-        padding: 12px;
-        flex-direction: column;
-        align-items: flex-start;
-        justify-content: flex-start;
+        grid-template-columns: 1fr;
         gap: 8px;
       }
 
+      .opt,
+      .finder-stage-wrap.is-v1 .opt,
+      .finder-stage-wrap.is-v3 .opt,
+      .finder-stage-wrap.is-v4 .opt {
+        min-height: 0;
+        padding: 12px 14px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 12px;
+      }
+
       .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v1 .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v3 .opt[aria-pressed="true"],
       .finder-stage-wrap.is-v4 .opt[aria-pressed="true"] {
-        padding: 11px;
+        padding: 11px 13px;
       }
 
       .opt-icon {
-        width: 32px;
-        height: 32px;
+        width: 34px;
+        height: 34px;
         border-radius: 8px;
         flex-shrink: 0;
       }
 
       .opt-body {
         flex: 1;
-        width: 100%;
+        width: auto;
         min-width: 0;
-        gap: 3px;
+        gap: 2px;
       }
 
       .opt-title {
-        font-size: 13px;
+        font-size: 13.5px;
         line-height: 1.25;
-        padding-right: 18px;
+        padding-right: 0;
       }
 
       .opt-desc {
-        font-size: 11.5px;
+        font-size: 12px;
         line-height: 1.35;
       }
 
       .opt-check {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        width: 16px;
-        height: 16px;
-        margin-left: 0;
+        position: static;
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        margin-left: auto;
       }
 
+      .finder-stage-wrap,
+      .finder-stage-wrap.is-v1,
       .finder-stage-wrap.is-v3,
       .finder-stage-wrap.is-v4 {
-        padding: 14px;
+        background-color: transparent;
+        border: 0;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
       }
 
       .finder-stage-wrap.is-v1 .selector,
@@ -3617,8 +3689,9 @@
       }
 
       .result-box h3 {
-        font-size: 18px;
+        font-size: 16px;
         line-height: 1.25;
+        white-space: nowrap;
       }
 
       .result-muted {
@@ -3634,6 +3707,45 @@
       .result-body {
         padding: 14px;
         gap: 10px;
+      }
+
+      .result-list {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+        gap: 12px;
+      }
+
+      .result-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .result-list .result {
+        flex: 0 0 100%;
+        scroll-snap-align: start;
+      }
+
+      .result-arrow {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        top: 50%;
+        transform: translateY(-50%);
+      }
+
+      .result-arrow[hidden] {
+        display: none;
+      }
+
+      .result-arrow-prev {
+        left: -18px;
+      }
+
+      .result-arrow-next {
+        right: -18px;
       }
 
       .result-actions {
@@ -3838,7 +3950,7 @@
 
       .finder-stage-wrap.is-v3,
       .finder-stage-wrap.is-v4 {
-        padding: 10px;
+        padding: 0;
       }
 
       .finder-stage-wrap.is-v1 .selector,
@@ -3849,8 +3961,8 @@
       }
 
       .finder-summary-item {
-        padding: 10px 8px;
-        gap: 6px;
+        padding: 9px 4px;
+        gap: 5px;
       }
 
       .finder-summary-num {
@@ -3860,12 +3972,8 @@
       }
 
       .finder-summary-label {
-        font-size: 8px;
+        font-size: 9px;
         letter-spacing: 0.02em;
-      }
-
-      .finder-summary-val {
-        font-size: 9.5px;
       }
 
       .opts,
@@ -3874,24 +3982,28 @@
       }
 
       .opt,
+      .finder-stage-wrap.is-v1 .opt,
+      .finder-stage-wrap.is-v3 .opt,
       .finder-stage-wrap.is-v4 .opt {
-        min-height: 94px;
-        padding: 10px;
-        gap: 6px;
+        min-height: 0;
+        padding: 10px 12px;
+        gap: 10px;
       }
 
       .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v1 .opt[aria-pressed="true"],
+      .finder-stage-wrap.is-v3 .opt[aria-pressed="true"],
       .finder-stage-wrap.is-v4 .opt[aria-pressed="true"] {
-        padding: 9px;
+        padding: 9px 11px;
       }
 
       .opt-title {
-        font-size: 12.5px;
-        padding-right: 16px;
+        font-size: 13px;
+        padding-right: 0;
       }
 
       .opt-desc {
-        font-size: 11px;
+        font-size: 11.5px;
       }
 
       .result-box {
@@ -3909,14 +4021,15 @@
       }
 
       .result-box h3 {
-        font-size: 14.5px;
+        font-size: 13.5px;
         line-height: 1.25;
+        white-space: nowrap;
       }
 
       .result-badge {
         flex-shrink: 0;
-        font-size: 11px;
-        padding: 4px 10px;
+        font-size: 10.5px;
+        padding: 3px 8px;
       }
 
       .result-muted {
@@ -4006,11 +4119,1903 @@
         width: 42px;
         height: 42px;
       }
+
+      .page-version-switcher {
+        left: 12px;
+        bottom: 12px;
+      }
+    }
+
+    .page-version-switcher {
+      position: fixed;
+      left: 24px;
+      bottom: 24px;
+      z-index: 95;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(13, 13, 13, 0.12);
+    }
+
+    .page-version-btn {
+      border: 0;
+      border-radius: 999px;
+      background-color: transparent;
+      color: var(--color-secondary);
+      font-family: var(--font-family);
+      font-size: 12.5px;
+      font-weight: var(--weight-semibold);
+      padding: 7px 14px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    .page-version-btn:hover {
+      color: var(--color-primary);
+    }
+
+    .page-version-btn[aria-pressed="true"] {
+      background-color: var(--color-primary);
+      color: var(--color-tertiary);
+    }
+
+    /* ==========================================================================
+       VERSION 2 HOME PAGE (.v2-*)
+       ========================================================================== */
+    .v2-page {
+      font-family: var(--font-family);
+      color: #0d0d0d;
+      background-color: #ffffff;
+    }
+
+    .v2-page p:not(.is-expanded) {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      line-clamp: 3;
+      overflow: hidden;
+    }
+
+    .v2-page p.is-clamped {
+      cursor: pointer;
+    }
+
+    .v2-page p.is-expanded {
+      display: block;
+      -webkit-line-clamp: unset;
+      line-clamp: unset;
+      overflow: visible;
+      cursor: pointer;
+    }
+
+    .v2-container {
+      width: calc(100% - 120px);
+      max-width: none;
+      margin: 0 60px;
+      padding: 0;
+    }
+
+    /* V2 Top Utility Bar */
+    .v2-top-nav {
+      background-color: #163865;
+      color: #ffffff;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .v2-top-nav .v2-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .v2-top-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .v2-top-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+
+    .v2-top-search {
+      width: 340px;
+      height: 26px;
+      background-color: #ffffff;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+    }
+
+    .v2-top-search input {
+      width: 100%;
+      border: 0;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-family);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #0a1726;
+    }
+
+    .v2-top-search input::placeholder {
+      color: #64748b;
+    }
+
+    .v2-top-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .v2-top-socials {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .v2-top-socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+    }
+
+    /* V2 Main Navigation */
+    .v2-main-nav {
+      background-color: #ffffff;
+      border-bottom: 1px solid #eef2f6;
+      height: 96px;
+      display: flex;
+      align-items: center;
+    }
+
+    .v2-main-nav .v2-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .v2-logo img {
+      width: 64px;
+      height: 48px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .v2-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 56px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .v2-nav-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #393a3b;
+      white-space: nowrap;
+    }
+
+    .v2-nav-links a.active {
+      color: #163865;
+      font-weight: 600;
+    }
+
+    .v2-send-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 36px;
+      padding: 0 18px;
+      border-radius: 6px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .v2-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #163865;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .v2-menu-btn:hover {
+      background-color: #f8fafc;
+      border-color: #163865;
+    }
+
+    .v2-main-nav {
+      position: relative;
+    }
+
+    @media (max-width: 1024px) {
+      .v2-send-btn {
+        display: none;
+      }
+
+      .v2-menu-btn {
+        display: inline-flex;
+      }
+      .v2-main-nav.is-open nav {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #ffffff;
+        border-top: 1px solid #e2e8f0;
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 12px 24px rgba(13, 13, 13, 0.08);
+        padding: 12px 32px 20px;
+        z-index: 99;
+      }
+
+      .v2-main-nav.is-open .v2-nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+
+      .v2-main-nav.is-open .v2-nav-links a {
+        width: 100%;
+        justify-content: space-between;
+        padding: 10px 0;
+      }
+    }
+
+    /* V2 Hero Section */
+    .v2-hero {
+      position: relative;
+      height: 425px;
+      background-color: #1d2939;
+      background-image: url('assets/version-2/v2 hero section bg.png');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      overflow: hidden;
+    }
+
+    .v2-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(13, 18, 28, 0.35);
+      pointer-events: none;
+    }
+
+    .v2-hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      padding: 0 24px;
+    }
+
+    .v2-hero-inner h1 {
+      font-size: 36px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #ffffff;
+      margin: 0 0 16px;
+    }
+
+    .v2-hero-inner p {
+      font-size: 16px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.92);
+      margin: 0 auto 28px;
+      max-width: 780px;
+    }
+
+    .v2-hero-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .v2-btn-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 28px;
+      border-radius: 6px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .v2-btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 28px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* V2 Built For Where You're Heating */
+    .v2-heating-section {
+      background-color: #f5f7fa;
+      padding: 48px 0 64px;
+    }
+
+    .v2-heating-head {
+      margin-bottom: 32px;
+    }
+
+    .v2-heating-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 10px;
+    }
+
+    .v2-heating-head p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+      max-width: none;
+      margin: 0;
+    }
+
+    .v2-heating-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .v2-seg-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.28s ease, border-color 0.28s ease;
+    }
+
+    .v2-seg-card:hover {
+      transform: translateY(-6px);
+      background-color: #163865;
+      border-color: #163865;
+      box-shadow: 0 16px 32px rgba(22, 56, 101, 0.16);
+    }
+
+    .v2-seg-media {
+      position: relative;
+      height: 230px;
+      overflow: hidden;
+      background-color: #e8edf4;
+    }
+
+    .v2-seg-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .v2-seg-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 28, 0.08) 0%, rgba(13, 18, 28, 0.36) 100%);
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .v2-seg-card:hover .v2-seg-media img {
+      transform: scale(1.04);
+    }
+
+    .v2-seg-card:hover .v2-seg-media::after {
+      opacity: 0.75;
+    }
+
+    .v2-seg-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .v2-seg-body h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 8px;
+      transition: color 0.25s ease;
+    }
+
+    .v2-seg-card:hover .v2-seg-body h3 {
+      color: #ffffff;
+    }
+
+    .v2-seg-body p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+      transition: color 0.25s ease;
+    }
+
+    .v2-seg-card:hover .v2-seg-body p {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .v2-seg-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #163865;
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .v2-seg-card:hover .v2-seg-link {
+      color: #ffffff;
+    }
+
+    .v2-seg-card:hover .v2-seg-link {
+      transform: translateX(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .v2-seg-card,
+      .v2-seg-media,
+      .v2-seg-link {
+        transition: none;
+      }
+
+      .v2-seg-card:hover,
+      .v2-seg-card:hover .v2-seg-media img,
+      .v2-seg-card:hover .v2-seg-link {
+        transform: none;
+      }
+    }
+
+    /* V2 Tailored Ranges For Every Environment */
+    .v2-ranges-section {
+      background-color: #ffffff;
+      padding: 56px 0 64px;
+    }
+
+    .v2-ranges-head {
+      text-align: center;
+      max-width: none;
+      margin: 0 auto 24px;
+    }
+
+    .v2-ranges-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 12px;
+    }
+
+    .v2-ranges-head p {
+      font-size: 14px;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-ranges-tabs {
+      display: flex;
+      justify-content: center;
+      margin: 0 auto 28px;
+    }
+
+    .v2-tabs-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 8px;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+    }
+
+    .v2-tab-btn {
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #393a3b;
+      font-family: var(--font-family);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 9px 18px;
+      cursor: pointer;
+    }
+
+    .v2-tab-btn[aria-selected="true"] {
+      background-color: #163865;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .v2-ranges-panel[hidden] {
+      display: none;
+    }
+
+    .v2-ranges-panel {
+      background-color: #f5f7fa;
+      border-radius: 14px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .v2-range-eyebrow {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #393a3b;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .v2-range-copy h3 {
+      font-size: 24px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 12px;
+    }
+
+    .v2-range-copy p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0 0 24px;
+    }
+
+    .v2-range-checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .v2-check-item {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #0d0d0d;
+    }
+
+    .v2-range-cta {
+      width: 100%;
+      height: 44px;
+      border-radius: 8px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .v2-range-media {
+      position: relative;
+      height: 330px;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #e8edf4;
+    }
+
+    .v2-range-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .v2-range-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 28, 0.08) 0%, rgba(13, 18, 28, 0.36) 100%);
+      pointer-events: none;
+    }
+
+    .v2-range-caption {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+      background-color: #ffffff;
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0d0d0d;
+      box-shadow: 0 4px 14px rgba(13, 13, 13, 0.08);
+    }
+
+    @media (max-width: 1024px) {
+      .v2-container {
+        width: calc(100% - 64px);
+        max-width: calc(100% - 64px);
+        margin: 0 32px;
+      }
+
+      .v2-nav-links,
+      .v2-top-right,
+      .v2-top-search {
+        display: none;
+      }
+
+      .v2-heating-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .v2-ranges-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      .v2-ranges-panel[hidden] {
+        display: none;
+      }
+
+      .v2-range-copy {
+        display: contents;
+      }
+
+      .v2-range-eyebrow {
+        order: 1;
+        align-self: flex-start;
+        margin-bottom: 0;
+      }
+
+      .v2-range-copy h3 {
+        order: 2;
+        margin-bottom: 0;
+      }
+
+      .v2-range-copy p {
+        order: 3;
+        margin-bottom: 4px;
+      }
+
+      .v2-range-media {
+        order: 4;
+        width: 100%;
+      }
+
+      .v2-range-checks {
+        order: 5;
+        width: 100%;
+        margin-bottom: 0;
+      }
+
+      .v2-range-cta {
+        order: 6;
+      }
+
+      .v2-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .v2-cat-grid,
+      .v2-partners-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .v2-dealer-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 28px 24px;
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .v2-container {
+        width: calc(100% - 32px);
+        max-width: calc(100% - 32px);
+        margin: 0 16px;
+      }
+
+      .v2-heating-grid,
+      .v2-cat-grid,
+      .v2-partners-grid,
+      .v2-stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .v2-range-checks {
+        grid-template-columns: 1fr;
+      }
+
+      .v2-hero-inner h1 {
+        font-size: 26px;
+      }
+
+      .v2-hero-actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .v2-btn-solid,
+      .v2-btn-outline,
+      .v2-dealer-btn {
+        width: 100%;
+      }
+    }
+
+    /* V2 Stats Section */
+    .v2-stats-section {
+      background-color: #f5f7fa;
+      padding: 36px 0 28px;
+    }
+
+    .v2-stats-head {
+      text-align: center;
+      max-width: 80%;
+      margin: 0 auto 20px;
+    }
+
+    .v2-stats-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 14px;
+      line-height: 1.25;
+    }
+
+    .v2-stats-head p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background-color: #f5f7fa;
+    }
+
+    .v2-stat-item {
+      padding: 14px 20px;
+      text-align: center;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .v2-stat-item:last-child {
+      border-right: 0;
+    }
+
+    .v2-stat-val {
+      font-size: 30px;
+      font-weight: 600;
+      color: #163865;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+
+    .v2-stat-lbl {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    /* V2 Explore by Category */
+    .v2-cat-section {
+      background-color: #ffffff;
+      padding: 56px 0 64px;
+    }
+
+    .v2-cat-head {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto 36px;
+    }
+
+    .v2-cat-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 10px;
+    }
+
+    .v2-cat-head p {
+      font-size: 15px;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .v2-cat-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 430px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .v2-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 24px rgba(22, 56, 101, 0.08);
+    }
+
+    .v2-cat-media {
+      position: relative;
+      height: 210px;
+      padding: 12px;
+      overflow: hidden;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .v2-cat-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 28, 0.04) 0%, rgba(13, 18, 28, 0.16) 100%);
+      pointer-events: none;
+    }
+
+    .v2-cat-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .v2-cat-card:hover .v2-cat-media img {
+      transform: scale(1.03);
+    }
+
+    .v2-cat-body {
+      padding: 24px 27px 16px;
+      flex: 1;
+    }
+
+    .v2-cat-body h3 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #163865;
+      margin: 0 0 16px;
+    }
+
+    .v2-cat-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v2-cat-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #393a3b;
+    }
+
+    .v2-cat-list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 2px;
+      background-color: #163865;
+      flex-shrink: 0;
+    }
+
+    .v2-cat-foot {
+      padding: 14px 27px 22px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .v2-cat-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #163865;
+    }
+
+    /* V2 Backed by the World's Best */
+    .v2-partners-section {
+      background-color: #ffffff;
+      padding: 40px 0 48px;
+    }
+
+    .v2-partners-head {
+      text-align: center;
+      max-width: 960px;
+      margin: 0 auto 32px;
+    }
+
+    .v2-partners-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 10px;
+    }
+
+    .v2-partners-head p {
+      font-size: 14px;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-partners-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .v2-partner-card {
+      background-color: #f5f7fa;
+      border: 0;
+      border-radius: 12px;
+      padding: 34px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .v2-partner-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(22, 56, 101, 0.08);
+    }
+
+    .v2-partner-logo-box {
+      width: 100%;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 4px;
+    }
+
+    .v2-partner-logo-box img {
+      max-height: 40px;
+      max-width: 170px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+    }
+
+    .v2-partner-logo-box img[alt="Carrier"] {
+      max-height: 62px;
+      max-width: 190px;
+    }
+
+    .v2-partner-logo-placeholder {
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px dashed #cbd5e1;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .v2-partner-card h3 {
+      width: 100%;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0;
+    }
+
+    .v2-partner-card p {
+      width: 100%;
+      max-width: none;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #475569;
+      text-align: center;
+      margin: 0 auto;
+    }
+
+    /* V2 Find Local Dealer Banner */
+    .v2-dealer-section {
+      padding: 24px 0 56px;
+      background-color: #ffffff;
+    }
+
+    .v2-dealer-card {
+      position: relative;
+      overflow: hidden;
+      background-color: #163865;
+      background-image: linear-gradient(90deg, rgba(15, 41, 74, 0.92) 0%, rgba(22, 56, 101, 0.72) 52%, rgba(22, 56, 101, 0.22) 100%), url('assets/version-2/FeatureBannerSection.png');
+      background-size: cover;
+      background-position: center;
+      border-radius: 12px;
+      min-height: 239px;
+      padding: 40px 47px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: #ffffff;
+    }
+
+    .v2-dealer-copy h2 {
+      font-size: 30px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 12px;
+    }
+
+    .v2-dealer-copy p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+    }
+
+    .v2-dealer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-width: 220px;
+      height: 43px;
+      padding: 0 28px;
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: #163865;
+      font-size: 13.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* V2 Popular Products */
+    .v2-products-section {
+      background-color: #f5f7fa;
+      padding: 56px 0 64px;
+    }
+
+    .v2-products-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .v2-products-head h2 {
+      font-size: 32px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 10px;
+    }
+
+    .v2-products-head p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #475569;
+      max-width: 480px;
+      margin: 0;
+    }
+
+    .v2-view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 6px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .v2-prod-filters {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .v2-prod-pill {
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #393a3b;
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .v2-prod-pill[aria-pressed="true"] {
+      background-color: #163865;
+      border-color: #163865;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .v2-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 30px;
+    }
+
+    .v2-prod-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .v2-prod-card:hover {
+      transform: translateY(-4px);
+      border-color: #cbd5e1;
+      box-shadow: 0 12px 24px rgba(22, 56, 101, 0.08);
+    }
+
+    .v2-prod-card[hidden] {
+      display: none;
+    }
+
+    .v2-prod-media {
+      position: relative;
+      height: 245px;
+      padding: 16px;
+      overflow: hidden;
+      background-color: #f8fafc;
+      border-bottom: 1px solid #eef2f6;
+    }
+
+    .v2-prod-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(13, 18, 28, 0.03) 0%, rgba(13, 18, 28, 0.14) 100%);
+      pointer-events: none;
+    }
+
+    .v2-prod-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .v2-prod-card:hover .v2-prod-media img {
+      transform: scale(1.03);
+    }
+
+    .v2-prod-body {
+      padding: 24px 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .v2-prod-brand {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748b;
+      margin-bottom: 6px;
+    }
+
+    .v2-prod-body h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #163865;
+      margin: 0 0 10px;
+    }
+
+    .v2-prod-body p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #475569;
+      margin: 0 0 22px;
+      flex: 1;
+    }
+
+    .v2-know-btn {
+      width: 100%;
+      height: 42px;
+      border-radius: 6px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    /* V2 FAQ Section */
+    .v2-faq-section {
+      background-color: #ffffff;
+      padding: 56px 0 64px;
+    }
+
+    .v2-faq-section h2 {
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #0d0d0d;
+      margin: 0 0 28px;
+    }
+
+    .v2-faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .v2-faq-item {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .v2-faq-item:hover,
+    .v2-faq-item.is-open {
+      background-color: #f5f7fa;
+      border-color: #cbd5e1;
+    }
+
+    .v2-faq-btn {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: left;
+      font-family: var(--font-family);
+      font-size: 16px;
+      font-weight: 500;
+      color: #0d0d0d;
+      cursor: pointer;
+    }
+
+    .v2-faq-chevron {
+      flex-shrink: 0;
+      color: #0d0d0d;
+      transition: transform 0.2s ease;
+    }
+
+    .v2-faq-item.is-open .v2-faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .v2-faq-ans {
+      display: none;
+      padding: 16px 24px 20px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    .v2-faq-item.is-open .v2-faq-ans {
+      display: block;
+    }
+
+    /* V2 Bottom CTA Banner */
+    .v2-cta-banner {
+      background-color: #163865;
+      background-image: linear-gradient(100deg, rgba(13, 35, 64, 0.92) 0%, rgba(22, 56, 101, 0.88) 60%, rgba(31, 71, 120, 0.84) 100%), url('assets/version-2/FeatureBannerSection.png');
+      background-size: cover;
+      background-position: center;
+      border-top-left-radius: 28px;
+      border-top-right-radius: 28px;
+      overflow: hidden;
+      color: #ffffff;
+      min-height: 230px;
+      padding: 44px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .v2-cta-banner h2 {
+      font-size: 28px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 12px;
+      max-width: none;
+    }
+
+    .v2-cta-banner p {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0 0 28px;
+      max-width: 780px;
+    }
+
+    .v2-cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .v2-cta-muted-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 26px;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(4px);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .v2-cta-muted-btn:hover {
+      background-color: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .v2-cta-outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 40px;
+      padding: 0 26px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .v2-cta-outline-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* V2 Footer */
+    .v2-footer {
+      background-color: #f5f7fa;
+      color: #393a3b;
+      padding: 32px 0 20px;
+      font-size: 13.5px;
+    }
+
+    .v2-footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1.1fr 0.8fr 1.2fr;
+      gap: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid #dde3ec;
+    }
+
+    .v2-footer-brand img {
+      height: 44px;
+      width: auto;
+      margin-bottom: 12px;
+    }
+
+    .v2-footer-brand p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-footer-col h3 {
+      font-size: 15px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 10px;
+    }
+
+    .v2-footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .v2-footer-links a:hover {
+      color: #163865;
+      text-decoration: underline;
+    }
+
+    .v2-footer-icon-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #393a3b;
+    }
+
+    .v2-footer-underline {
+      text-decoration: underline;
+      color: #393a3b;
+    }
+
+    .v2-footer-office-link {
+      color: #163865;
+      font-weight: 500;
+    }
+
+    .v2-footer-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #475569;
+    }
+
+    .v2-footer-lang select {
+      border: 0;
+      background: transparent;
+      font-family: var(--font-family);
+      font-size: 13px;
+      font-weight: 600;
+      color: #0d0d0d;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .v2-footer-blue-link {
+      color: #163865;
+      font-weight: 500;
+    }
+
+    .v2-footer-blue-link:hover {
+      text-decoration: underline;
+    }
+
+    .v2-footer-middle {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 24px;
+      padding: 20px 0;
+      border-bottom: 1px solid #dde3ec;
+    }
+
+    .v2-footer-notes {
+      padding: 14px 0;
+      border-bottom: 1px solid #dde3ec;
+      font-size: 12px;
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .v2-footer-notes p {
+      margin: 0;
+    }
+
+    .v2-footer-util {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px 0;
+      border-bottom: 1px solid #dde3ec;
+      font-size: 13px;
+    }
+
+    .v2-footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    .v2-footer-legal {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1024px) {
+      .v2-prod-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .v2-footer-top,
+      .v2-footer-middle {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .v2-top-nav {
+        height: 36px;
+        font-size: 12px;
+      }
+
+      .v2-top-left {
+        width: 100%;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .v2-main-nav {
+        height: 64px;
+      }
+
+      .v2-logo img {
+        width: 48px;
+        height: 36px;
+      }
+
+      .v2-main-nav.is-open nav {
+        padding: 10px 16px 16px;
+      }
+
+      .v2-hero {
+        height: auto;
+        min-height: 340px;
+        padding: 36px 0;
+      }
+
+      .v2-hero-inner {
+        padding: 0 16px;
+      }
+
+      .v2-hero-inner h1 {
+        font-size: 28px;
+        line-height: 1.22;
+      }
+
+      .v2-hero-inner p {
+        font-size: 14px;
+        margin-bottom: 20px;
+      }
+
+      .v2-heating-section,
+      .v2-ranges-section,
+      .v2-stats-section,
+      .v2-cat-section,
+      .v2-partners-section,
+      .v2-products-section,
+      .v2-faq-section {
+        padding: 32px 0;
+      }
+
+      .v2-heating-head,
+      .v2-ranges-head,
+      .v2-stats-head,
+      .v2-cat-head,
+      .v2-partners-head {
+        max-width: 100%;
+        margin-bottom: 20px;
+      }
+
+      .v2-heating-head h2,
+      .v2-ranges-head h2,
+      .v2-stats-head h2,
+      .v2-cat-head h2,
+      .v2-partners-head h2,
+      .v2-dealer-copy h2,
+      .v2-products-head h2,
+      .v2-faq-section h2,
+      .v2-cta-banner h2 {
+        font-size: 24px;
+        line-height: 1.25;
+      }
+
+      .v2-heating-head p,
+      .v2-ranges-head p,
+      .v2-stats-head p,
+      .v2-cat-head p,
+      .v2-partners-head p,
+      .v2-products-head p,
+      .v2-range-copy p,
+      .v2-cta-banner p {
+        font-size: 13.5px;
+      }
+
+      .v2-seg-body h3,
+      .v2-range-copy h3,
+      .v2-cat-body h3,
+      .v2-prod-body h3 {
+        font-size: 18px;
+      }
+
+      .v2-seg-card {
+        min-height: 0;
+      }
+
+      .v2-seg-media {
+        height: 190px;
+      }
+
+      .v2-seg-body {
+        padding: 16px;
+        gap: 12px;
+      }
+
+      .v2-tabs-pill {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .v2-tab-btn {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 8px 10px;
+        font-size: 12px;
+      }
+
+      .v2-ranges-panel {
+        padding: 18px 14px;
+        gap: 20px;
+      }
+
+      .v2-range-media {
+        height: 210px;
+      }
+
+      .v2-range-cta {
+        height: 42px;
+        font-size: 13.5px;
+      }
+
+      .v2-stat-item {
+        padding: 14px 12px;
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .v2-stat-item:last-child {
+        border-bottom: 0;
+      }
+
+      .v2-stat-val {
+        font-size: 26px;
+      }
+
+      .v2-cat-grid,
+      .v2-prod-grid,
+      .v2-footer-top,
+      .v2-footer-middle {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .v2-cat-card {
+        min-height: 0;
+      }
+
+      .v2-cat-media {
+        height: 160px;
+      }
+
+      .v2-cat-body {
+        padding: 16px 18px 12px;
+      }
+
+      .v2-cat-foot {
+        padding: 12px 18px 16px;
+      }
+
+      .v2-partner-card {
+        padding: 22px 18px;
+        gap: 10px;
+      }
+
+      .v2-partner-card h3 {
+        font-size: 15px;
+      }
+
+      .v2-dealer-section {
+        padding: 16px 0 32px;
+      }
+
+      .v2-dealer-card {
+        padding: 24px 18px;
+        gap: 16px;
+      }
+
+      .v2-view-all-btn {
+        width: 100%;
+      }
+
+      .v2-prod-filters {
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+
+      .v2-prod-pill {
+        padding: 7px 14px;
+        font-size: 12px;
+      }
+
+      .v2-prod-media {
+        height: 180px;
+      }
+
+      .v2-prod-body {
+        padding: 16px 18px 18px;
+      }
+
+      .v2-faq-btn {
+        padding: 14px 16px;
+        font-size: 15px;
+      }
+
+      .v2-faq-ans {
+        padding: 14px 16px 16px;
+        font-size: 13px;
+      }
+
+      .v2-cta-banner {
+        min-height: 0;
+        padding: 36px 0;
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+      }
+
+      .v2-cta-actions,
+      .v2-cta-muted-btn,
+      .v2-cta-outline-btn {
+        width: 100%;
+      }
+
+      .v2-footer {
+        padding: 32px 0 24px;
+      }
+
+      .v2-footer-top {
+        padding-bottom: 24px;
+      }
+
+      .v2-footer-middle {
+        padding: 20px 0;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .v2-hero-inner h1 {
+        font-size: 25px;
+      }
+
+      .v2-heating-head h2,
+      .v2-ranges-head h2,
+      .v2-stats-head h2,
+      .v2-cat-head h2,
+      .v2-partners-head h2,
+      .v2-dealer-copy h2,
+      .v2-products-head h2,
+      .v2-faq-section h2,
+      .v2-cta-banner h2 {
+        font-size: 22px;
+      }
+
+      .v2-top-nav {
+        font-size: 11px;
+      }
     }
   </style>
 </head>
 
 <body>
+  <div id="pageVersion1">
 
   <!-- ========================================================================
        1. UTILITY BAR & MAIN NAVIGATION
@@ -4279,15 +6284,8 @@
 
               <div class="browse-grid" id="browseGrid" data-active-group="type" tabindex="0" aria-label="Systems list">
                 <article class="browse-card" data-type="Heat Pumps" data-building="Residential">
-                  <div class="browse-card-media" aria-hidden="true">
-                    <svg class="browse-card-media-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="1.5">
-                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <path d="M21 15l-5-5L5 21"></path>
-                    </svg>
-                    <span class="browse-card-media-title">Product image</span>
-                    <span class="browse-card-media-size">800 &times; 800 px</span>
+                  <div class="browse-card-media">
+                    <img src="assets/vitocal-150-a.avif" alt="Vitocal 150-A">
                   </div>
                   <div class="browse-card-body">
                     <div class="browse-card-tag"><span class="tag-type">HEAT PUMPS</span> &middot; <span
@@ -4299,15 +6297,8 @@
                 </article>
 
                 <article class="browse-card" data-type="Heat Pumps" data-building="Light Commercial">
-                  <div class="browse-card-media" aria-hidden="true">
-                    <svg class="browse-card-media-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="1.5">
-                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <path d="M21 15l-5-5L5 21"></path>
-                    </svg>
-                    <span class="browse-card-media-title">Product image</span>
-                    <span class="browse-card-media-size">800 &times; 800 px</span>
+                  <div class="browse-card-media">
+                    <img src="assets/Vitocal-250-A.avif" alt="Vitocal 250-A">
                   </div>
                   <div class="browse-card-body">
                     <div class="browse-card-tag"><span class="tag-type">HEAT PUMPS</span> &middot; <span
@@ -4319,15 +6310,8 @@
                 </article>
 
                 <article class="browse-card" data-type="Heat Pumps" data-building="Commercial">
-                  <div class="browse-card-media" aria-hidden="true">
-                    <svg class="browse-card-media-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="1.5">
-                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <path d="M21 15l-5-5L5 21"></path>
-                    </svg>
-                    <span class="browse-card-media-title">Product image</span>
-                    <span class="browse-card-media-size">800 &times; 800 px</span>
+                  <div class="browse-card-media">
+                    <img src="assets/Vitocal-252-A-Viessmann.jpg" alt="Vitocal 252-A">
                   </div>
                   <div class="browse-card-body">
                     <div class="browse-card-tag"><span class="tag-type">HEAT PUMPS</span> &middot; <span
@@ -4339,15 +6323,8 @@
                 </article>
 
                 <article class="browse-card" data-type="Heat Pumps" data-building="Residential">
-                  <div class="browse-card-media" aria-hidden="true">
-                    <svg class="browse-card-media-icon" width="40" height="40" viewBox="0 0 24 24" fill="none"
-                      stroke="currentColor" stroke-width="1.5">
-                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
-                      <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                      <path d="M21 15l-5-5L5 21"></path>
-                    </svg>
-                    <span class="browse-card-media-title">Product image</span>
-                    <span class="browse-card-media-size">800 &times; 800 px</span>
+                  <div class="browse-card-media">
+                    <img src="assets/Vitocal-151-A" alt="Vitocal 151-A">
                   </div>
                   <div class="browse-card-body">
                     <div class="browse-card-tag"><span class="tag-type">HEAT PUMPS</span> &middot; <span
@@ -4729,7 +6706,19 @@
                     <span class="result-badge" id="resultCountBadge">0 matches</span>
                   </div>
                   <p class="result-muted" id="resultNote"></p>
-                  <div class="result-list" id="resultList"></div>
+                  <div class="result-carousel" id="resultCarousel">
+                    <button type="button" class="browse-arrow result-arrow result-arrow-prev" id="resultPrev" aria-label="Previous matched system" hidden>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 18l-6-6 6-6"></path>
+                      </svg>
+                    </button>
+                    <div class="result-list" id="resultList"></div>
+                    <button type="button" class="browse-arrow result-arrow result-arrow-next" id="resultNext" aria-label="Next matched system" hidden>
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 18l6-6-6-6"></path>
+                      </svg>
+                    </button>
+                  </div>
 
                   <div class="result-actions">
                     <button class="result-restart-btn" id="restartBtn" type="button" aria-label="Start over" title="Start over">
@@ -5322,6 +7311,656 @@
         </svg>
       </button>
     </div>
+  </div>
+  </div>
+
+  <div id="pageVersion2" class="v2-page" hidden>
+    <!-- 1. TOP UTILITY BAR -->
+    <div class="v2-top-nav">
+      <div class="v2-container">
+        <div class="v2-top-left">
+          <a href="#" class="v2-top-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+            </svg>
+            Switch to Global &#9662;
+          </a>
+          <a href="#" class="v2-top-link">Where to Buy</a>
+          <div class="v2-top-search">
+            <input type="search" placeholder="Find Products" aria-label="Find Products">
+          </div>
+        </div>
+        <div class="v2-top-right">
+          <a href="mailto:ahi@ahi-carrier.com" class="v2-top-link">ahi@ahi-carrier.com</a>
+          <a href="tel:00000000" class="v2-top-link">XX XXXXXXXX</a>
+          <div class="v2-top-socials">
+            <a href="#" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <a href="#" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MAIN NAVIGATION -->
+    <header class="v2-main-nav">
+      <div class="v2-container">
+        <a href="#" class="v2-logo" aria-label="AHI Carrier Uzbekistan">
+          <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+        </a>
+        <nav aria-label="Version 2 primary navigation">
+          <ul class="v2-nav-links">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="#v2Heating">Products &#9662;</a></li>
+            <li><a href="#v2Ranges">Solutions &#9662;</a></li>
+            <li><a href="#">Aftermarket &#9662;</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </nav>
+        <a href="#" class="v2-send-btn">SEND ENQUIRY</a>
+        <button type="button" class="v2-menu-btn" id="v2NavToggleBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3. HERO SECTION -->
+    <section class="v2-hero">
+      <div class="v2-hero-overlay" aria-hidden="true"></div>
+      <div class="v2-hero-inner">
+        <h1>Efficient Heating for a Sustainable future</h1>
+        <p>Viessmann boilers, heat pumps, solar thermal and hot water storage for homes, buildings and industry across Uzbekistan &mdash; supplied and supported by AHI Carrier.</p>
+        <div class="v2-hero-actions">
+          <a href="#v2Heating" class="v2-btn-solid">Explore Products</a>
+          <a href="#" class="v2-btn-outline">Get a Quote</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BUILT FOR WHERE YOU'RE HEATING -->
+    <section class="v2-heating-section" id="v2Heating">
+      <div class="v2-container">
+        <div class="v2-heating-head">
+          <h2>Built For Where You're Heating</h2>
+          <p>From a single-family home to a full industrial site &mdash; every category, grouped the way you actually shop.</p>
+        </div>
+        <div class="v2-heating-grid">
+          <article class="v2-seg-card">
+            <div class="v2-seg-media">
+              <img src="assets/version-2/residential.png" alt="Residential heating systems">
+            </div>
+            <div class="v2-seg-body">
+              <div>
+                <h3>Residential</h3>
+                <p>Apartments and family homes with wall-hung boilers, split and monoblock heat pumps, and efficient heating solutions.</p>
+              </div>
+              <a href="#" class="v2-seg-link">Explore Systems &rarr;</a>
+            </div>
+          </article>
+          <article class="v2-seg-card">
+            <div class="v2-seg-media">
+              <img src="assets/version-2/light commercial.png" alt="Light Commercial heating systems">
+            </div>
+            <div class="v2-seg-body">
+              <div>
+                <h3>Light Commercial</h3>
+                <p>Small offices, shops and guesthouses with reliable heating solutions, including efficient cascade boiler systems.</p>
+              </div>
+              <a href="#" class="v2-seg-link">Explore Systems &rarr;</a>
+            </div>
+          </article>
+          <article class="v2-seg-card">
+            <div class="v2-seg-media">
+              <img src="assets/version-2/commercial.png" alt="Commercial heating systems">
+            </div>
+            <div class="v2-seg-body">
+              <div>
+                <h3>Commercial</h3>
+                <p>Hotels, offices and public buildings with floor-standing condensing and oil/gas boilers.</p>
+              </div>
+              <a href="#" class="v2-seg-link">Explore Systems &rarr;</a>
+            </div>
+          </article>
+          <article class="v2-seg-card">
+            <div class="v2-seg-media">
+              <img src="assets/version-2/industrial.png" alt="Industrial heating systems">
+            </div>
+            <div class="v2-seg-body">
+              <div>
+                <h3>Industrial</h3>
+                <p>Industrial plants and process heating with hot water, steam, and electric or hybrid boiler solutions.</p>
+              </div>
+              <a href="#" class="v2-seg-link">Explore Systems &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TAILORED RANGES FOR EVERY ENVIRONMENT -->
+    <section class="v2-ranges-section" id="v2Ranges">
+      <div class="v2-container">
+        <div class="v2-ranges-head">
+          <h2>Tailored Ranges For Every Environment</h2>
+          <p>Same engineering standard throughout &mdash; explore how the 131-product catalogue is organised for the way each environment actually buys and installs.</p>
+        </div>
+
+        <div class="v2-ranges-tabs">
+          <div class="v2-tabs-pill" role="tablist" aria-label="Tailored Ranges">
+            <button type="button" class="v2-tab-btn" role="tab" aria-selected="true" data-v2-tab="range">Product Range</button>
+            <button type="button" class="v2-tab-btn" role="tab" aria-selected="false" data-v2-tab="engineering">Engineering Support</button>
+            <button type="button" class="v2-tab-btn" role="tab" aria-selected="false" data-v2-tab="service">Services &amp; Spare parts</button>
+          </div>
+        </div>
+
+        <div class="v2-ranges-panel" data-v2-panel="range">
+          <div class="v2-range-copy">
+            <span class="v2-range-eyebrow">HOME HEATING</span>
+            <h3>Product Range</h3>
+            <p>Explore Viessmann boilers, heat pumps, solar thermal systems, and hot water solutions. Discover 41 products across 6 categories for residential and commercial needs.</p>
+            <div class="v2-range-checks">
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Whisper-Quiet Split Heat Pumps</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Domestic Hot Water Integration</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Operates Down to -20&deg;C</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Up to 38% Energy Bill Reduction</div>
+            </div>
+            <a href="#" class="v2-range-cta">Explore Catalog &rarr;</a>
+          </div>
+          <div class="v2-range-media">
+            <img src="assets/version-2/product range.png" alt="Product Range — Home Heating Systems">
+          </div>
+        </div>
+
+        <div class="v2-ranges-panel" data-v2-panel="engineering" hidden>
+          <div class="v2-range-copy">
+            <span class="v2-range-eyebrow">HOME HEATING</span>
+            <h3>Engineering Support</h3>
+            <p>Access expert engineering guidance, technical documentation, and system design support for residential and commercial projects.</p>
+            <div class="v2-range-checks">
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Expert Technical Guidance</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Product Selection Assistance</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> System Design Support</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Technical Documentation</div>
+            </div>
+            <a href="#" class="v2-range-cta">Explore Engineering Support &rarr;</a>
+          </div>
+          <div class="v2-range-media">
+            <img src="assets/version-2/engineering support.png" alt="Engineering Support">
+          </div>
+        </div>
+
+        <div class="v2-ranges-panel" data-v2-panel="service" hidden>
+          <div class="v2-range-copy">
+            <span class="v2-range-eyebrow">HOME HEATING</span>
+            <h3>Services &amp; Spare Parts</h3>
+            <p>Keep your heating and cooling systems performing at their best with certified maintenance, repairs, and genuine spare parts.</p>
+            <div class="v2-range-checks">
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Preventive Maintenance</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Repair &amp; Troubleshooting</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> System Performance Optimisation</div>
+              <div class="v2-check-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Reliable Product Compatibility</div>
+            </div>
+            <a href="#" class="v2-range-cta">Explore Catalog &rarr;</a>
+          </div>
+          <div class="v2-range-media">
+            <img src="assets/version-2/service and spare parts.png" alt="Services and Spare Parts">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PREMIUM GERMAN HEATING SOLUTIONS & STATS -->
+    <section class="v2-stats-section">
+      <div class="v2-container">
+        <div class="v2-stats-head">
+          <h2>Proven Heating Expertise, Backed by Global Scale</h2>
+          <p>Viessmann's German engineering expertise, backed by AHI Carrier's regional network, delivers reliable heating solutions, local distribution, warranty support, and dedicated service for customers and trade partners across Uzbekistan.</p>
+        </div>
+        <div class="v2-stats-grid">
+          <div class="v2-stat-item">
+            <div class="v2-stat-val">25+</div>
+            <div class="v2-stat-lbl">Years in market</div>
+          </div>
+          <div class="v2-stat-item">
+            <div class="v2-stat-val">100+</div>
+            <div class="v2-stat-lbl">Countries served</div>
+          </div>
+          <div class="v2-stat-item">
+            <div class="v2-stat-val">131</div>
+            <div class="v2-stat-lbl">Products in catalogue</div>
+          </div>
+          <div class="v2-stat-item">
+            <div class="v2-stat-val">15K+</div>
+            <div class="v2-stat-lbl">Customers supported</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. EXPLORE BY CATEGORY -->
+    <section class="v2-cat-section" id="v2Categories">
+      <div class="v2-container">
+        <div class="v2-cat-head">
+          <h2>Explore by Category</h2>
+          <p>Pick a category to explore every Viessmann model, system type, and building segment for your project across Uzbekistan.</p>
+        </div>
+        <div class="v2-cat-grid">
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/boiler.png" alt="Boilers">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Boilers</h3>
+              <ul class="v2-cat-list">
+                <li>Wall-Hung Boilers</li>
+                <li>Floor-Standing Boilers</li>
+                <li>Industrial Boilers</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Boilers &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/heat pumps.png" alt="Heat Pumps">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Heat Pumps</h3>
+              <ul class="v2-cat-list">
+                <li>DHW Heat Pumps</li>
+                <li>Air-to-Water &ndash; Split</li>
+                <li>Air-to-Water &ndash; Monoblock</li>
+                <li>Ground Source (Brine-to-Water)</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Heat Pumps &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/solar thermal.png" alt="Solar Thermal">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Solar Thermal</h3>
+              <ul class="v2-cat-list">
+                <li>Solar Collectors</li>
+                <li>Solar Accessories</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Solar Thermal &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/hot water storage.png" alt="Hot Water Storage">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Hot Water Storage</h3>
+              <ul class="v2-cat-list">
+                <li>DHW &amp; Buffer Cylinders</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Hot Water Storage &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/categories.png" alt="Controls and Accessories">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Controls &amp; Accessories</h3>
+              <ul class="v2-cat-list">
+                <li>Controllers</li>
+                <li>Pump Stations</li>
+                <li>System Components</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Controls &amp; Accessories &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-cat-card">
+            <div class="v2-cat-media">
+              <img src="assets/version-2/digital services.png" alt="Digital Services">
+            </div>
+            <div class="v2-cat-body">
+              <h3>Digital Services</h3>
+              <ul class="v2-cat-list">
+                <li>IT Platforms</li>
+              </ul>
+            </div>
+            <div class="v2-cat-foot">
+              <a href="#" class="v2-cat-link">View Digital Services &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. BACKED BY THE WORLD'S BEST -->
+    <section class="v2-partners-section">
+      <div class="v2-container">
+        <div class="v2-partners-head">
+          <h2>Backed by the World's Best</h2>
+          <p>World-leading Viessmann and Toshiba technology, locally delivered and supported in Uzbekistan by AHI Carrier.</p>
+        </div>
+        <div class="v2-partners-grid">
+          <article class="v2-partner-card">
+            <div class="v2-partner-logo-box">
+              <img src="assets/version-2/Viessmann-logo.svg 2.png" alt="Viessmann">
+            </div>
+            <h3>German Heating Technology</h3>
+            <p>Viessmann boilers, heat pumps and controls are engineered for efficiency and long service life, from family homes to industrial plants.</p>
+          </article>
+          <article class="v2-partner-card">
+            <div class="v2-partner-logo-box">
+              <img src="assets/version-2/carrier-logo 3 3.png" alt="Carrier">
+            </div>
+            <h3>Your Local Partner</h3>
+            <p>AHI Carrier supplies, supports and services Viessmann products, so you deal with one team from the first quote to after-sales.</p>
+          </article>
+          <article class="v2-partner-card">
+            <div class="v2-partner-logo-box">
+              <img src="assets/version-2/Toshiba_logo.svg 2.png" alt="Toshiba">
+            </div>
+            <h3>Distributing Toshiba technologies</h3>
+            <p>Toshiba's advanced heat pumps and HVAC systems deliver high efficiency, reliability and comfort for residential and commercial spaces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FIND LOCAL DEALER BANNER -->
+    <section class="v2-dealer-section">
+      <div class="v2-container">
+        <div class="v2-dealer-card">
+          <div class="v2-dealer-copy">
+            <h2>Find Local Dealer</h2>
+            <p>Get local installation, servicing and genuine parts support across Uzbekistan.</p>
+          </div>
+          <a href="#" class="v2-dealer-btn">Find Local Dealer &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. POPULAR PRODUCTS -->
+    <section class="v2-products-section" id="v2Products">
+      <div class="v2-container">
+        <div class="v2-products-top">
+          <div class="v2-products-head">
+            <h2>Popular Products</h2>
+            <p>Top-performing systems chosen by professional engineers and contractors for reliability in local conditions.</p>
+          </div>
+          <a href="#" class="v2-view-all-btn">View all Products &rarr;</a>
+        </div>
+
+        <div class="v2-prod-filters" role="group" aria-label="Filter popular products">
+          <button type="button" class="v2-prod-pill" aria-pressed="true" data-v2-seg="all">All</button>
+          <button type="button" class="v2-prod-pill" aria-pressed="false" data-v2-seg="residential">Residential</button>
+          <button type="button" class="v2-prod-pill" aria-pressed="false" data-v2-seg="light-commercial">Light commercial</button>
+          <button type="button" class="v2-prod-pill" aria-pressed="false" data-v2-seg="commercial">Commercial</button>
+          <button type="button" class="v2-prod-pill" aria-pressed="false" data-v2-seg="industrial">Industrial</button>
+        </div>
+
+        <div class="v2-prod-grid" id="v2ProdGrid">
+          <article class="v2-prod-card" data-v2-seg="residential">
+            <div class="v2-prod-media">
+              <img src="assets/version-2/Vitodens 200-W (B2HF).avif" alt="Vitodens 200-W (B2HF)">
+            </div>
+            <div class="v2-prod-body">
+              <span class="v2-prod-brand">VIESSMANN</span>
+              <h3>Vitodens 200-W (B2HF)</h3>
+              <p>Condensing boilers and cascade systems for efficient, reliable heating.</p>
+              <a href="#" class="v2-know-btn">Know More &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-prod-card" data-v2-seg="light-commercial commercial">
+            <div class="v2-prod-media">
+              <img src="assets/version-2/Vitocal 250-A.avif" alt="Vitocal 250-A">
+            </div>
+            <div class="v2-prod-body">
+              <span class="v2-prod-brand">VIESSMANN</span>
+              <h3>Vitocal 250-A</h3>
+              <p>Monoblock air-to-water heat pumps for efficient heating and hot water.</p>
+              <a href="#" class="v2-know-btn">Know More &rarr;</a>
+            </div>
+          </article>
+
+          <article class="v2-prod-card" data-v2-seg="residential industrial">
+            <div class="v2-prod-media">
+              <img src="assets/version-2/vitocal_100-Vitocal 100-S.avif" alt="Vitocal 100-S">
+            </div>
+            <div class="v2-prod-body">
+              <span class="v2-prod-brand">VIESSMANN</span>
+              <h3>Vitocal 100-S</h3>
+              <p>Split air-to-water heat pumps for flexible, energy-efficient heating and hot water.</p>
+              <a href="#" class="v2-know-btn">Know More &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. FREQUENTLY ASKED QUESTIONS -->
+    <section class="v2-faq-section" id="v2Faq">
+      <div class="v2-container">
+        <h2>FREQUENTLY ASKED QUESTIONS</h2>
+        <div class="v2-faq-list">
+          <div class="v2-faq-item is-open">
+            <button type="button" class="v2-faq-btn" aria-expanded="true">
+              <span>Should I Choose A Boiler Or A Heat Pump?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans">It depends on your building, its insulation and the energy available on site. Tell us about the project and we will recommend a boiler, a heat pump or a combination.</div>
+          </div>
+
+          <div class="v2-faq-item">
+            <button type="button" class="v2-faq-btn" aria-expanded="false">
+              <span>Do You Supply Commercial And Industrial Projects?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans">Yes. We support hotels, offices, public buildings, and industrial facilities across Uzbekistan with floor-standing condensing boilers, cascade systems, heat pumps, and process heating solutions.</div>
+          </div>
+
+          <div class="v2-faq-item">
+            <button type="button" class="v2-faq-btn" aria-expanded="false">
+              <span>Can I Get Spare Parts And Service?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans">Yes. AHI Carrier Uzbekistan provides genuine spare parts, warranty support, commissioning, and aftermarket maintenance through our local network.</div>
+          </div>
+
+          <div class="v2-faq-item">
+            <button type="button" class="v2-faq-btn" aria-expanded="false">
+              <span>Are All Models In Stock?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans">Core residential and light commercial models are stocked locally, while specialized commercial and industrial configurations are supplied on order. Contact our team for current availability.</div>
+          </div>
+
+          <div class="v2-faq-item">
+            <button type="button" class="v2-faq-btn" aria-expanded="false">
+              <span>How Do I Get A Quote?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans">Use the Send Enquiry or Get a Quote button to share your project requirements, or contact our Tashkent office directly for sizing and pricing.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. BOTTOM CTA BANNER -->
+    <section class="v2-cta-banner">
+      <div class="v2-container">
+        <h2>Need help finding the right building automation controller solution?</h2>
+        <p>Carrier experts can help identify the best approach to meet the needs of your building &amp; budget.</p>
+        <div class="v2-cta-actions">
+          <a href="#" class="v2-cta-muted-btn">Find a local expert</a>
+          <a href="#" class="v2-cta-outline-btn">Request Service</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. FOOTER -->
+    <footer class="v2-footer">
+      <div class="v2-container">
+        <div class="v2-footer-top">
+          <div class="v2-footer-brand">
+            <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+            <p>Explore our full range of innovative HVAC, fire, and security solutions with detailed specifications and features.</p>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Get In Touch</h3>
+            <ul class="v2-footer-links">
+              <li>
+                <a href="mailto:Farrukh.Mansurov@ahi-carrier.com" class="v2-footer-icon-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="M3 7l9 6 9-6"></path>
+                  </svg>
+                  <span class="v2-footer-underline">Farrukh.Mansurov@ahi-carrier.com</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+998907995445" class="v2-footer-icon-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                  <span class="v2-footer-underline">+998907995445</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Follow Us</h3>
+            <ul class="v2-footer-links">
+              <li>
+                <a href="#" class="v2-footer-icon-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d0d0d" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                  <span>Linkedin</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="v2-footer-icon-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d0d0d" aria-hidden="true"><path d="M12 2.04c-5.5 0-10 4.49-10 10.02 0 5 3.66 9.15 8.44 9.9v-7H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.23.19 2.23.19v2.47h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.9h-2.33v7a10 10 0 0 0 8.44-9.9c0-5.53-4.5-10.02-10-10.02z"/></svg>
+                  <span>facebook</span>
+                </a>
+              </li>
+              <li>
+                <a href="#" class="v2-footer-icon-link">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#0d0d0d" stroke="none"/></svg>
+                  <span>Instagram</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Headquarters</h3>
+            <ul class="v2-footer-links">
+              <li>AHIC (Republic of Uzbekistan)</li>
+              <li>Salar Buyi Street, 7<br>100052 Tashkent / Uzbekistan</li>
+              <li><a href="#" class="v2-footer-office-link">Locate our Regional Offices</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="v2-footer-middle">
+          <div class="v2-footer-col">
+            <h3>Company</h3>
+            <ul class="v2-footer-links">
+              <li><a href="#">Company Profile</a></li>
+              <li><a href="#">About us</a></li>
+              <li><a href="#">Contact us</a></li>
+              <li><a href="#">Join Dealership network</a></li>
+            </ul>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Products</h3>
+            <ul class="v2-footer-links">
+              <li><a href="#">Residential</a></li>
+              <li><a href="#">Light Commercial</a></li>
+              <li><a href="#">Commercial</a></li>
+              <li><a href="#">Industrial</a></li>
+            </ul>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Technology Partners</h3>
+            <ul class="v2-footer-links">
+              <li><a href="#">Viessmann</a></li>
+              <li><a href="#">Carrier</a></li>
+              <li><a href="#">Toshiba</a></li>
+            </ul>
+          </div>
+          <div class="v2-footer-col">
+            <h3>Resources</h3>
+            <ul class="v2-footer-links">
+              <li><a href="#">Warranty Policy</a></li>
+              <li><a href="#">Owners Manual</a></li>
+              <li><a href="#">Service Policy</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="v2-footer-notes">
+          <p>* Our products and services are provided through a network of trusted local partners and dealers. As a result, prices, promotions, and product availability may vary by region and individual provider.</p>
+          <p>* For the most accurate and up-to-date information on pricing and availability, please contact your nearest AHI Carrier representative or authorized dealer.</p>
+        </div>
+
+        <div class="v2-footer-util">
+          <div>More ways to shop: <a href="#" class="v2-footer-blue-link">Find a Dealer across the Globe</a> or <a href="#" class="v2-footer-blue-link">Locate a dealer near you</a>.</div>
+          <div class="v2-footer-lang">
+            <label for="v2-language-select">Choose your language |</label>
+            <select id="v2-language-select" aria-label="Choose your language">
+              <option value="en" selected>English</option>
+              <option value="uz">O'zbekcha</option>
+              <option value="ru">Русский</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="v2-footer-bottom">
+          <span>All Rights Reserved &middot; A Carrier Company &copy; 2026</span>
+          <div class="v2-footer-legal">
+            <a href="#">Privacy Policy</a>
+            <span>|</span>
+            <a href="#">Terms &amp; Conditions</a>
+            <span>|</span>
+            <a href="#">Terms of use</a>
+            <span>|</span>
+            <a href="#">Legal</a>
+            <span>|</span>
+            <a href="#">Site Map</a>
+          </div>
+          <span>Crafted by <a href="#" class="v2-footer-blue-link">Trizions Group</a></span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div class="page-version-switcher" role="group" aria-label="Home page version">
+    <button type="button" class="page-version-btn" id="pageVersion1Btn" aria-pressed="true">Version 1</button>
+    <button type="button" class="page-version-btn" id="pageVersion2Btn" aria-pressed="false">Version 2</button>
   </div>
 
   <script src="landing.js"></script>

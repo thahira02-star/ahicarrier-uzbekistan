@@ -19,10 +19,10 @@
 
 // Guided system finder (#selector — Version A)
 const selectorCatalog = [
-  { id: '150', name: 'Vitocal 150-A', type: 'Heat pump', seg: 'Residential', benefit: 'Built for modernisation, works with existing radiators', key: '2.6 to 14.9 kW · COP up to 5.0' },
-  { id: '151', name: 'Vitocal 151-A', type: 'Heat pump', seg: 'Residential', benefit: 'Compact air-to-water heat pump with integrated cylinder', key: 'Residential · High seasonal efficiency' },
-  { id: '250', name: 'Vitocal 250-A', type: 'Heat pump', seg: 'Light commercial', benefit: 'Efficient heating and hot water for light commercial buildings', key: 'Light commercial · Up to 70 °C flow' },
-  { id: '252', name: 'Vitocal 252-A', type: 'Heat pump', seg: 'Commercial', benefit: 'Flexible, energy-efficient heating for commercial buildings', key: 'Commercial · Modular cascade ready' },
+  { id: '150', name: 'Vitocal 150-A', type: 'Heat pump', seg: 'Residential', image: 'assets/vitocal-150-a.avif', benefit: 'Built for modernisation, works with existing radiators', key: '2.6 to 14.9 kW · COP up to 5.0' },
+  { id: '151', name: 'Vitocal 151-A', type: 'Heat pump', seg: 'Residential', image: 'assets/Vitocal-151-A', benefit: 'Compact air-to-water heat pump with integrated cylinder', key: 'Residential · High seasonal efficiency' },
+  { id: '250', name: 'Vitocal 250-A', type: 'Heat pump', seg: 'Light commercial', image: 'assets/Vitocal-250-A.avif', benefit: 'Efficient heating and hot water for light commercial buildings', key: 'Light commercial · Up to 70 °C flow' },
+  { id: '252', name: 'Vitocal 252-A', type: 'Heat pump', seg: 'Commercial', image: 'assets/Vitocal-252-A-Viessmann.jpg', benefit: 'Flexible, energy-efficient heating for commercial buildings', key: 'Commercial · Modular cascade ready' },
   { id: '200W', name: 'Vitodens 200-W', type: 'Boiler', seg: 'Residential', benefit: 'Wall-mounted gas condensing boiler for homes and apartments', key: 'High-efficiency condensing · MatriX-Plus' }
 ];
 const recommendedOrder = ['150', '250', '252', '151', '200W'];
@@ -53,6 +53,37 @@ const railProgressEl = document.getElementById('finderRailProgress');
 const stepCountEl = document.getElementById('finderStepCount');
 const stepHintEl = document.getElementById('finderStepHint');
 const resultCountBadge = document.getElementById('resultCountBadge');
+const resultListEl = document.getElementById('resultList');
+const resultPrevBtn = document.getElementById('resultPrev');
+const resultNextBtn = document.getElementById('resultNext');
+
+function updateResultArrows() {
+  if (!resultListEl || !resultPrevBtn || !resultNextBtn) return;
+  const isMobile = window.innerWidth <= 560;
+  const count = resultListEl.children.length;
+  if (!isMobile || count <= 1) {
+    resultPrevBtn.hidden = true;
+    resultNextBtn.hidden = true;
+    return;
+  }
+  resultPrevBtn.hidden = false;
+  resultNextBtn.hidden = false;
+  resultPrevBtn.disabled = resultListEl.scrollLeft <= 1;
+  resultNextBtn.disabled = resultListEl.scrollLeft + resultListEl.clientWidth >= resultListEl.scrollWidth - 1;
+}
+
+if (resultPrevBtn && resultNextBtn && resultListEl) {
+  resultPrevBtn.addEventListener('click', () => {
+    const step = resultListEl.clientWidth + 12;
+    resultListEl.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+  resultNextBtn.addEventListener('click', () => {
+    const step = resultListEl.clientWidth + 12;
+    resultListEl.scrollBy({ left: step, behavior: 'smooth' });
+  });
+  resultListEl.addEventListener('scroll', updateResultArrows, { passive: true });
+  window.addEventListener('resize', updateResultArrows);
+}
 
 function getActiveConfig() {
   return {
@@ -274,6 +305,8 @@ function showSelectorResults() {
   resultBox.dataset.seg = selectorAnswers.building || 'All';
   updateProgressBar();
   updateSummaryPanel(true);
+  if (resultListEl) resultListEl.scrollLeft = 0;
+  requestAnimationFrame(updateResultArrows);
 }
 
 const browseMatchBtn = document.getElementById('browseMatch');
@@ -1032,6 +1065,15 @@ faqItems.forEach((item) => {
   }
 
   document.addEventListener('click', (e) => {
+    const v2p = e.target.closest('.v2-page p');
+    if (v2p && !v2p.closest('button, a')) {
+      if (v2p.classList.contains('is-expanded') || v2p.scrollHeight > v2p.clientHeight + 1) {
+        v2p.classList.add('is-clamped');
+        v2p.classList.toggle('is-expanded');
+      }
+      return;
+    }
+
     if (window.innerWidth > 560) return;
     const p = e.target.closest('main p, .site-footer p');
     if (!p || p.closest('button, a')) return;
@@ -1044,4 +1086,89 @@ faqItems.forEach((item) => {
   window.addEventListener('resize', syncMobileParaClamps);
   window.addEventListener('load', syncMobileParaClamps);
   syncMobileParaClamps();
+})();
+
+// Bottom-left Home Page Version 1 / Version 2 switcher
+(function () {
+  const v1Wrap = document.getElementById('pageVersion1');
+  const v2Wrap = document.getElementById('pageVersion2');
+  const v1Btn = document.getElementById('pageVersion1Btn');
+  const v2Btn = document.getElementById('pageVersion2Btn');
+  if (!v1Wrap || !v2Wrap || !v1Btn || !v2Btn) return;
+
+  function setPageVersion(version) {
+    const isV2 = version === 2;
+    v1Wrap.hidden = isV2;
+    v2Wrap.hidden = !isV2;
+    v1Btn.setAttribute('aria-pressed', String(!isV2));
+    v2Btn.setAttribute('aria-pressed', String(isV2));
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  const v2NavHeader = document.querySelector('.v2-main-nav');
+  const v2NavToggleBtn = document.getElementById('v2NavToggleBtn');
+  if (v2NavHeader && v2NavToggleBtn) {
+    v2NavToggleBtn.addEventListener('click', () => {
+      const isOpen = v2NavHeader.classList.toggle('is-open');
+      v2NavToggleBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+    v2NavHeader.querySelectorAll('nav a').forEach((link) => {
+      link.addEventListener('click', () => {
+        v2NavHeader.classList.remove('is-open');
+        v2NavToggleBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  v1Btn.addEventListener('click', () => setPageVersion(1));
+  v2Btn.addEventListener('click', () => setPageVersion(2));
+
+  function activateV2Tab(tabBtn) {
+    const target = tabBtn.getAttribute('data-v2-tab');
+    document.querySelectorAll('#pageVersion2 [data-v2-tab]').forEach((b) => {
+      b.setAttribute('aria-selected', String(b === tabBtn));
+    });
+    document.querySelectorAll('#pageVersion2 [data-v2-panel]').forEach((panel) => {
+      panel.hidden = panel.getAttribute('data-v2-panel') !== target;
+    });
+  }
+
+  document.querySelectorAll('#pageVersion2 [data-v2-tab]').forEach((tabBtn) => {
+    tabBtn.addEventListener('mouseenter', () => activateV2Tab(tabBtn));
+    tabBtn.addEventListener('focus', () => activateV2Tab(tabBtn));
+    tabBtn.addEventListener('click', () => activateV2Tab(tabBtn));
+  });
+
+  document.querySelectorAll('#pageVersion2 [data-v2-seg]').forEach((pillBtn) => {
+    if (pillBtn.tagName !== 'BUTTON') return;
+    pillBtn.addEventListener('click', () => {
+      const seg = pillBtn.getAttribute('data-v2-seg');
+      document.querySelectorAll('#pageVersion2 button[data-v2-seg]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === pillBtn));
+      });
+      document.querySelectorAll('#v2ProdGrid .v2-prod-card').forEach((card) => {
+        const cardSegs = (card.getAttribute('data-v2-seg') || '').split(' ');
+        card.hidden = seg !== 'all' && !cardSegs.includes(seg);
+      });
+    });
+  });
+
+  function openV2FaqItem(item) {
+    if (!item) return;
+    document.querySelectorAll('#pageVersion2 .v2-faq-item').forEach((other) => {
+      const isTarget = other === item;
+      other.classList.toggle('is-open', isTarget);
+      const btn = other.querySelector('.v2-faq-btn');
+      if (btn) btn.setAttribute('aria-expanded', String(isTarget));
+    });
+  }
+
+  document.querySelectorAll('#pageVersion2 .v2-faq-item').forEach((item) => {
+    item.addEventListener('mouseenter', () => openV2FaqItem(item));
+    const btn = item.querySelector('.v2-faq-btn');
+    if (btn) {
+      btn.addEventListener('focus', () => openV2FaqItem(item));
+      btn.addEventListener('click', () => openV2FaqItem(item));
+    }
+  });
 })();
