@@ -1103,9 +1103,12 @@ faqItems.forEach((item) => {
     v1Btn.setAttribute('aria-pressed', String(!isV2));
     v2Btn.setAttribute('aria-pressed', String(isV2));
     window.scrollTo({ top: 0, behavior: 'auto' });
+    if (isV2) {
+      requestAnimationFrame(initV2RevealAnimations);
+    }
   }
 
-  const v2NavHeader = document.querySelector('.v2-main-nav');
+  const v2NavHeader = document.getElementById('v2MainNav') || document.querySelector('.v2-main-nav');
   const v2NavToggleBtn = document.getElementById('v2NavToggleBtn');
   if (v2NavHeader && v2NavToggleBtn) {
     v2NavToggleBtn.addEventListener('click', () => {
@@ -1171,4 +1174,135 @@ faqItems.forEach((item) => {
       btn.addEventListener('click', () => openV2FaqItem(item));
     }
   });
+
+  let v2RevealObserver = null;
+  function initV2RevealAnimations() {
+    const v2Root = document.getElementById('pageVersion2');
+    if (!v2Root || v2Root.hidden) return;
+
+    const singleRevealSelectors = [
+      '.v2-heating-head',
+      '.v2-ranges-head',
+      '.v2-ranges-tabs',
+      '.v2-stats-head',
+      '.v2-cat-head',
+      '.v2-partners-head',
+      '.v2-dealer-card',
+      '.v2-products-top',
+      '.v2-prod-filters',
+      '.v2-faq-section h2',
+      '.v2-cta-banner',
+      '.v2-footer-top'
+    ];
+
+    const groupRevealConfig = [
+      { group: '.v2-heating-grid', item: '.v2-heating-card' },
+      { group: '.v2-stats-grid', item: '.v2-stat-item' },
+      { group: '.v2-cat-grid', item: '.v2-cat-card' },
+      { group: '.v2-partners-grid', item: '.v2-partner-card' },
+      { group: '#v2ProdGrid', item: '.v2-prod-card' },
+      { group: '.v2-faq-list', item: '.v2-faq-item' }
+    ];
+
+    const targets = [];
+
+    singleRevealSelectors.forEach((sel) => {
+      v2Root.querySelectorAll(sel).forEach((el) => {
+        el.classList.add('v2-reveal');
+        el.classList.remove('is-visible');
+        targets.push(el);
+      });
+    });
+
+    groupRevealConfig.forEach(({ group, item }) => {
+      v2Root.querySelectorAll(group).forEach((groupEl) => {
+        groupEl.classList.add('v2-reveal-group');
+        groupEl.classList.remove('is-visible');
+        groupEl.querySelectorAll(item).forEach((child) => {
+          child.classList.add('v2-reveal-item');
+        });
+        targets.push(groupEl);
+      });
+    });
+
+    if (v2RevealObserver) {
+      v2RevealObserver.disconnect();
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      v2Root.querySelectorAll('.v2-stats-grid').forEach(animateV2StatsCount);
+      return;
+    }
+
+    v2Root.querySelectorAll('.v2-stats-grid .v2-stat-val').forEach((valEl) => {
+      if (!valEl.dataset.v2TargetText) {
+        valEl.dataset.v2TargetText = valEl.textContent.trim();
+      }
+      const match = valEl.dataset.v2TargetText.match(/^(\d+)(.*)$/);
+      if (match && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        valEl.textContent = '0' + match[2];
+      }
+    });
+
+    v2RevealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            if (entry.target.classList.contains('v2-stats-grid')) {
+              animateV2StatsCount(entry.target);
+            }
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+    );
+
+    targets.forEach((el) => v2RevealObserver.observe(el));
+  }
+
+  function animateV2StatsCount(statsGrid) {
+    if (!statsGrid) return;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const valEls = statsGrid.querySelectorAll('.v2-stat-val');
+
+    valEls.forEach((valEl, idx) => {
+      const targetText = (valEl.dataset.v2TargetText || valEl.textContent).trim();
+      valEl.dataset.v2TargetText = targetText;
+      const match = targetText.match(/^(\d+)(.*)$/);
+      if (!match) return;
+
+      const targetNum = parseInt(match[1], 10);
+      const suffix = match[2] || '';
+
+      if (reducedMotion) {
+        valEl.textContent = targetText;
+        return;
+      }
+
+      const duration = 1200 + idx * 140;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = Math.round(eased * targetNum);
+        valEl.textContent = String(current) + suffix;
+        if (progress < 1) {
+          requestAnimationFrame(tick);
+        } else {
+          valEl.textContent = targetText;
+        }
+      }
+
+      requestAnimationFrame(tick);
+    });
+  }
+
+  if (!v2Wrap.hidden) {
+    initV2RevealAnimations();
+  }
 })();
