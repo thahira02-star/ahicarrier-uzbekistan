@@ -838,7 +838,7 @@ faqItems.forEach((item) => {
     { id: '150', name: 'Vitocal 150-A', type: 'Heat Pumps', building: 'Residential', desc: 'Built for modernisation, works with existing radiators.', spec: '2.6 to 14.9 kW · COP up to 5.0', href: '#' },
     { id: '250', name: 'Vitocal 250-A', type: 'Heat Pumps', building: 'Light Commercial', desc: 'Efficient heating and hot water for light commercial buildings.', spec: '[Capacity] · [COP]', href: '#' },
     { id: '252', name: 'Vitocal 252-A', type: 'Heat Pumps', building: 'Commercial', desc: 'Flexible, energy-efficient heating for commercial buildings.', spec: '[Capacity] · [COP]', href: '#' },
-    { id: '151', name: 'Vitocal 151-A', type: 'Heat Pumps', building: 'Residential', desc: '[Benefit to confirm]', spec: '[Capacity] · [COP]', href: '#' },
+    { id: '151', name: 'Vitocal 151-A', type: 'Heat Pumps', building: 'Residential', desc: 'Compact air-to-water heat pump with integrated hot water cylinder.', spec: '[Capacity] · [COP]', href: '#' },
     { id: '200W', name: 'Vitodens 200-W', type: 'Boilers', building: 'Residential', desc: '[Benefit to confirm]', spec: '[Output] · [Efficiency]', href: '#' }
   ];
   const recommendedOrder = ['150', '250', '252', '151', '200W'];
@@ -1304,5 +1304,282 @@ faqItems.forEach((item) => {
 
   if (!v2Wrap.hidden) {
     initV2RevealAnimations();
+  }
+
+  /* ========================================================================
+     LANGUAGE ROUTING (/ , /uz/ , /ru/) & CLIENT-SIDE TRANSLATION (V1 & V2)
+     ======================================================================== */
+  const I18N_MAP = {
+    uz: {
+      // Navigation & Utility Bar
+      'Switch to Global': 'Global saytga o‘tish',
+      'Where to Buy': 'Qayerdan sotib olish',
+      'Home': 'Bosh sahifa',
+      'Products': 'Mahsulotlar',
+      'Solutions': 'Yechimlar',
+      'Aftermarket': 'Xizmat va ehtiyot qismlar',
+      'About': 'Kompaniya haqida',
+      'Support': 'Qo‘llab-quvvatlash',
+      'Send enquiry': 'So‘rov yuborish',
+      'Find a product...': 'Mahsulot qidirish...',
+
+      // V1 & V2 Heroes
+      'Your building deserves the right product. Find it now.': 'Binoyingiz uchun eng to‘g‘ri isitish yechimini hozir toping.',
+      'Heat pumps, boilers, solar, controls, and digital services, matched to your building type and backed by AHI Carrier across Uzbekistan.': 'Bino turiga mos issiqlik nasoslari, qozonlar, quyosh tizimlari, boshqaruv va raqamli xizmatlar — O‘zbekiston bo‘ylab AHI Carrier qo‘llab-quvvatlashi bilan.',
+      'Find my product': 'Mahsulot tanlash',
+      'Talk to an expert': 'Mutaxassis bilan bog‘lanish',
+      'Viessmann Heating, Heat Pumps & Boilers in Uzbekistan': 'O‘zbekistonda Viessmann isitish tizimlari, issiqlik nasoslari va qozonlari',
+      'German-engineered heating, solar thermal, and hot water storage solutions for homes, commercial buildings, and industry — locally supplied and supported by AHI Carrier.': 'Uylar, tijorat binolari va sanoat uchun nemis muhandisligidagi isitish, quyosh termal va issiq suv saqlash yechimlari — O‘zbekistonda AHI Carrier tomonidan yetkazib beriladi va qo‘llab-quvvatlanadi.',
+      'Explore Products': 'Mahsulotlarni ko‘rish',
+      'Get a Quote': 'Narx so‘rash',
+
+      // Section Headings & Subtitles
+      "Built For Where You're Heating": 'Har qanday obyekt uchun ishonchli isitish',
+      'Tailored Ranges For Every Environment': 'Har bir muhit uchun moslashtirilgan tizimlar',
+      'Proven Heating Expertise, Backed by Global Scale': 'Global tajribaga tayangan ishonchli isitish yechimlari',
+      'Explore by Category': 'Kategoriyalar bo‘yicha ko‘rish',
+      "Backed by the World's Best": 'Jahon yetakchilari tomonidan qo‘llab-quvvatlanadi',
+      'Find a Local Dealer in Uzbekistan': 'O‘zbekistondagi rasmiy dilerlarni toping',
+      'Find a Local Dealer': 'Rasmiy diler topish',
+      'Popular Products': 'Ommabop mahsulotlar',
+      'View All Products': 'Barcha mahsulotlar',
+      'Know More': 'Batafsil',
+      'View product →': 'Mahsulotni ko‘rish →',
+      'FREQUENTLY ASKED QUESTIONS': 'KO‘P SO‘RALADIGAN SAVOLLAR',
+      'Frequently Asked Questions': 'Ko‘p so‘raladigan savollar',
+      'Need help finding the right building automation controller solution?': 'Binoyingiz uchun to‘g‘ri avtomatlashtirish yechimini tanlashda yordam kerakmi?',
+      'Find a local expert': 'Mahalliy mutaxassis topish',
+      'Request Service': 'Xizmat so‘rash',
+
+      // Stats Labels
+      'Years in market': 'Bozordagi tajriba',
+      'Countries served': 'Xizmat ko‘rsatiladigan davlatlar',
+      'Products in catalogue': 'Katalogdagi mahsulotlar',
+      'Customers supported': 'Mamnun mijozlar',
+
+      // Tabs & Pills
+      'All': 'Barchasi',
+      'Residential': 'Turar-joy',
+      'Light Commercial': 'Kichik tijorat',
+      'Commercial': 'Tijorat',
+      'Industrial': 'Sanoat',
+      'Heating': 'Isitish',
+      'Hot Water': 'Issiq suv',
+      'Boilers': 'Qozonlar',
+      'Heat Pumps': 'Issiqlik nasoslari',
+
+      // FAQs
+      'Should I Choose A Boiler Or A Heat Pump?': 'Qozon yoki issiqlik nasosini tanlashim kerakmi?',
+      'Heat pumps work best with radiators sized for lower water temperatures or with underfloor heating. Boilers suit buildings with existing gas and standard radiators.': 'Issiqlik nasoslari past haroratli suvga moslashtirilgan radiatorlar yoki iliq pol tizimlari bilan eng yaxshi ishlaydi. Qozonlar esa mavjud gaz tarmog‘i va standart radiatorli binolar uchun mos keladi.',
+      'Do You Supply Commercial And Industrial Projects?': 'Tijorat va sanoat loyihalari uchun uskunalar yetkazib berasizmi?',
+      'Can I Get Spare Parts And Service?': 'Ehtiyot qismlar va servis xizmatini olsam bo‘ladimi?',
+      'Are All Models In Stock?': 'Barcha modellar omborda mavjudmi?',
+      'How Do I Get A Quote?': 'Narx taklifini qanday olishim mumkin?',
+
+      // Footer
+      'Get In Touch': 'Bog‘lanish',
+      'Follow Us': 'Bizni kuzating',
+      'Headquarters': 'Bosh ofis',
+      'Company': 'Kompaniya',
+      'Technology Partners': 'Texnologik hamkorlar',
+      'Resources': 'Resurslar',
+      'Choose your language': 'Tilni tanlang',
+      'Choose your language |': 'Tilni tanlang |',
+      'Privacy Policy': 'Maxfiylik siyosati',
+      'Terms & Conditions': 'Foydalanish shartlari',
+      'Terms of use': 'Foydalanish qoidalari',
+      'Legal': 'Huquqiy ma’lumot',
+      'Site Map': 'Sayt xaritasi'
+    },
+    ru: {
+      // Navigation & Utility Bar
+      'Switch to Global': 'Перейти на глобальный сайт',
+      'Where to Buy': 'Где купить',
+      'Home': 'Главная',
+      'Products': 'Продукция',
+      'Solutions': 'Решения',
+      'Aftermarket': 'Сервис и запчасти',
+      'About': 'О компании',
+      'Support': 'Поддержка',
+      'Send enquiry': 'Отправить запрос',
+      'Find a product...': 'Поиск продукции...',
+
+      // V1 & V2 Heroes
+      'Your building deserves the right product. Find it now.': 'Вашему зданию нужно правильное оборудование. Найдите его сейчас.',
+      'Heat pumps, boilers, solar, controls, and digital services, matched to your building type and backed by AHI Carrier across Uzbekistan.': 'Тепловые насосы, котлы, солнечные системы, автоматика и цифровые сервисы для вашего объекта с поддержкой AHI Carrier по всему Узбекистану.',
+      'Find my product': 'Подобрать решение',
+      'Talk to an expert': 'Связаться с экспертом',
+      'Viessmann Heating, Heat Pumps & Boilers in Uzbekistan': 'Системы отопления, тепловые насосы и котлы Viessmann в Узбекистане',
+      'German-engineered heating, solar thermal, and hot water storage solutions for homes, commercial buildings, and industry — locally supplied and supported by AHI Carrier.': 'Немецкие системы отопления, гелиотермии и горячего водоснабжения для домов, коммерческих зданий и промышленности — с локальной поставкой и сервисом AHI Carrier.',
+      'Explore Products': 'Смотреть каталог',
+      'Get a Quote': 'Запросить расчёт',
+
+      // Section Headings & Subtitles
+      "Built For Where You're Heating": 'Решения для любого типа объектов',
+      'Tailored Ranges For Every Environment': 'Линейки оборудования для любых задач',
+      'Proven Heating Expertise, Backed by Global Scale': 'Проверенная экспертиза в отоплении и глобальный масштаб',
+      'Explore by Category': 'Выбор по категориям',
+      "Backed by the World's Best": 'При поддержке мировых лидеров',
+      'Find a Local Dealer in Uzbekistan': 'Найдите официального дилера в Узбекистане',
+      'Find a Local Dealer': 'Найти дилера',
+      'Popular Products': 'Популярные модели',
+      'View All Products': 'Вся продукция',
+      'Know More': 'Подробнее',
+      'View product →': 'Подробнее →',
+      'FREQUENTLY ASKED QUESTIONS': 'ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ',
+      'Frequently Asked Questions': 'Часто задаваемые вопросы',
+      'Need help finding the right building automation controller solution?': 'Нужна помощь в подборе контроллера автоматизации здания?',
+      'Find a local expert': 'Найти эксперта',
+      'Request Service': 'Заказать сервис',
+
+      // Stats Labels
+      'Years in market': 'Лет на рынке',
+      'Countries served': 'Стран присутствия',
+      'Products in catalogue': 'Моделей в каталоге',
+      'Customers supported': 'Довольных клиентов',
+
+      // Tabs & Pills
+      'All': 'Все',
+      'Residential': 'Жилые дома',
+      'Light Commercial': 'Малый бизнес',
+      'Commercial': 'Коммерция',
+      'Industrial': 'Промышленность',
+      'Heating': 'Отопление',
+      'Hot Water': 'Горячая вода',
+      'Boilers': 'Котлы',
+      'Heat Pumps': 'Тепловые насосы',
+
+      // FAQs
+      'Should I Choose A Boiler Or A Heat Pump?': 'Что выбрать: котёл или тепловой насос?',
+      'Heat pumps work best with radiators sized for lower water temperatures or with underfloor heating. Boilers suit buildings with existing gas and standard radiators.': 'Тепловые насосы лучше всего работают с низкотемпературными радиаторами или тёплым полом. Котлы подходят для зданий с подключённым газом и стандартными радиаторами.',
+      'Do You Supply Commercial And Industrial Projects?': 'Вы поставляете оборудование для коммерческих и промышленных объектов?',
+      'Can I Get Spare Parts And Service?': 'Доступны ли оригинальные запчасти и сервис?',
+      'Are All Models In Stock?': 'Все ли модели есть в наличии?',
+      'How Do I Get A Quote?': 'Как получить коммерческое предложение?',
+
+      // Footer
+      'Get In Touch': 'Контакты',
+      'Follow Us': 'Мы в соцсетях',
+      'Headquarters': 'Главный офис',
+      'Company': 'Компания',
+      'Technology Partners': 'Технологические партнёры',
+      'Resources': 'Материалы',
+      'Choose your language': 'Выберите язык',
+      'Choose your language |': 'Выберите язык |',
+      'Privacy Policy': 'Политика конфиденциальности',
+      'Terms & Conditions': 'Условия и положения',
+      'Terms of use': 'Правила использования',
+      'Legal': 'Правовая информация',
+      'Site Map': 'Карта сайта'
+    }
+  };
+
+  const v1LangSelect = document.getElementById('language-select');
+  const v2LangSelect = document.getElementById('v2-language-select');
+  const originalTextCache = new WeakMap();
+  const originalPlaceholderCache = new WeakMap();
+
+  function detectInitialLanguage() {
+    const path = window.location.pathname.toLowerCase();
+    if (path === '/uz' || path.startsWith('/uz/')) return 'uz';
+    if (path === '/ru' || path.startsWith('/ru/')) return 'ru';
+    const params = new URLSearchParams(window.location.search);
+    const qLang = params.get('lang');
+    if (qLang === 'uz' || qLang === 'ru') return qLang;
+    return 'en';
+  }
+
+  function updateLanguageUrl(lang) {
+    const isFile = window.location.protocol === 'file:';
+    if (isFile) {
+      const url = new URL(window.location.href);
+      if (lang === 'en') {
+        url.searchParams.delete('lang');
+      } else {
+        url.searchParams.set('lang', lang);
+      }
+      window.history.replaceState({ lang }, '', url.toString());
+      return;
+    }
+
+    const targetPath = lang === 'en' ? '/' : `/${lang}/`;
+    if (window.location.pathname !== targetPath) {
+      window.history.pushState({ lang }, '', targetPath + window.location.hash);
+    }
+  }
+
+  function applyPageLanguage(lang, updateUrl) {
+    const normalized = (lang === 'uz' || lang === 'ru') ? lang : 'en';
+    const dict = I18N_MAP[normalized] || null;
+    document.documentElement.lang = normalized;
+
+    if (v1LangSelect && v1LangSelect.value !== normalized) v1LangSelect.value = normalized;
+    if (v2LangSelect && v2LangSelect.value !== normalized) v2LangSelect.value = normalized;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        const parent = node.parentElement;
+        if (!parent) return NodeFilter.FILTER_REJECT;
+        const tag = parent.tagName;
+        if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'SELECT' || tag === 'OPTION') {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return node.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+
+    const textNodes = [];
+    let current;
+    while ((current = walker.nextNode())) {
+      textNodes.push(current);
+    }
+
+    textNodes.forEach((node) => {
+      if (!originalTextCache.has(node)) {
+        originalTextCache.set(node, node.nodeValue);
+      }
+      const orig = originalTextCache.get(node);
+      const cleanOrig = orig.replace(/\s+/g, ' ').trim();
+
+      if (normalized === 'en') {
+        node.nodeValue = orig;
+      } else if (dict && dict[cleanOrig]) {
+        const leading = orig.match(/^\s*/)[0];
+        const trailing = orig.match(/\s*$/)[0];
+        node.nodeValue = leading + dict[cleanOrig] + trailing;
+      }
+    });
+
+    document.querySelectorAll('input[placeholder]').forEach((input) => {
+      if (!originalPlaceholderCache.has(input)) {
+        originalPlaceholderCache.set(input, input.getAttribute('placeholder'));
+      }
+      const origPh = originalPlaceholderCache.get(input);
+      if (normalized === 'en') {
+        input.setAttribute('placeholder', origPh);
+      } else if (dict && dict[origPh]) {
+        input.setAttribute('placeholder', dict[origPh]);
+      }
+    });
+
+    if (updateUrl) {
+      updateLanguageUrl(normalized);
+    }
+  }
+
+  [v1LangSelect, v2LangSelect].forEach((sel) => {
+    if (!sel) return;
+    sel.addEventListener('change', (e) => {
+      applyPageLanguage(e.target.value, true);
+    });
+  });
+
+  window.addEventListener('popstate', () => {
+    applyPageLanguage(detectInitialLanguage(), false);
+  });
+
+  const initialLang = detectInitialLanguage();
+  if (initialLang !== 'en') {
+    applyPageLanguage(initialLang, false);
   }
 })();

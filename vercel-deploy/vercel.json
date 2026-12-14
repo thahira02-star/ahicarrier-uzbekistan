@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/uz", "destination": "/index.html" },
+    { "source": "/uz/", "destination": "/index.html" },
+    { "source": "/ru", "destination": "/index.html" },
+    { "source": "/ru/", "destination": "/index.html" }
+  ]
+}

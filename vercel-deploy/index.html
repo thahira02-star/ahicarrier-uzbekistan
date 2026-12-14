@@ -4,7 +4,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Viessmann heat pumps, condensing boilers, solar thermal, and hot water systems across Uzbekistan, supplied and serviced locally by AHI Carrier.">
   <title>AHI Carrier Uzbekistan &mdash; Heating &amp; HVAC Solutions</title>
+  <link rel="alternate" hreflang="en" href="/">
+  <link rel="alternate" hreflang="uz" href="/uz/">
+  <link rel="alternate" hreflang="ru" href="/ru/">
+  <link rel="alternate" hreflang="x-default" href="/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "AHI Carrier Uzbekistan",
+    "legalName": "AHIC (Republic of Uzbekistan)",
+    "url": "/",
+    "logo": "assets/ahi-carrier-logo.png",
+    "email": "Farrukh.Mansurov@ahi-carrier.com",
+    "telephone": "+998907995445",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Salar Buyi Street, 7",
+      "addressLocality": "Tashkent",
+      "postalCode": "100052",
+      "addressCountry": "UZ"
+    },
+    "areaServed": {
+      "@type": "Country",
+      "name": "Uzbekistan"
+    },
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+998907995445",
+      "email": "Farrukh.Mansurov@ahi-carrier.com",
+      "contactType": "sales",
+      "areaServed": "UZ",
+      "availableLanguage": ["en", "uz", "ru"]
+    }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
@@ -499,6 +535,53 @@
       align-items: center;
       justify-content: center;
       gap: var(--space-lg);
+    }
+
+    #pageVersion1:not([hidden]) .hero-content h1 {
+      animation: v2FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+    }
+
+    #pageVersion1:not([hidden]) .hero-content p.lead {
+      animation: v2FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+    }
+
+    #pageVersion1:not([hidden]) .hero-actions {
+      animation: v2FadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.27s both;
+    }
+
+    .hero-actions .btn {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.24s ease,
+                  background-color 0.24s ease,
+                  border-color 0.24s ease,
+                  color 0.24s ease;
+    }
+
+    .hero-actions .btn-primary:hover {
+      background-color: #0f294a;
+      border-color: #0f294a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(22, 56, 101, 0.36);
+    }
+
+    .hero-actions .btn-secondary:hover {
+      background-color: #eef4fb;
+      color: #0f294a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(13, 35, 64, 0.26);
+    }
+
+    .hero-actions .btn:active {
+      transform: translateY(0);
+      box-shadow: 0 4px 10px rgba(13, 35, 64, 0.16);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #pageVersion1 .hero-content h1,
+      #pageVersion1 .hero-content p.lead,
+      #pageVersion1 .hero-actions {
+        animation: none !important;
+      }
     }
 
     .hero-video-note {
@@ -4429,7 +4512,7 @@
       position: relative;
       height: 425px;
       background-color: #1d2939;
-      background-image: url('assets/version-2/v2 hero section bg.png');
+      background-image: url('assets/version-2/v2-hero-section-bg.png');
       background-size: cover;
       background-position: center;
       display: flex;
@@ -6394,13 +6477,13 @@
           </svg>
           ahi@ahi-carrier.com
         </a>
-        <span class="utility-contact-link">
+        <a class="utility-contact-link" href="tel:+998907995445">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
             aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
-          XX XXXXXXXX
-        </span>
+          +998907995445
+        </a>
         <div class="utility-socials">
           <a href="#" aria-label="Facebook">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -6660,7 +6743,7 @@
                     <div class="browse-card-tag"><span class="tag-type">HEAT PUMPS</span> &middot; <span
                         class="tag-building">RESIDENTIAL</span></div>
                     <h3>Vitocal 151-A</h3>
-                    <p class="browse-card-desc">[Benefit to confirm]</p>
+                    <p class="browse-card-desc">Compact air-to-water heat pump with integrated hot water cylinder.</p>
                     <a href="#" class="browse-card-link">View product &rarr;</a>
                   </div>
                 </article>
@@ -7350,8 +7433,8 @@
                 </span>
               </button>
               <div class="faq-answer">
-                It depends on your building, its insulation and the energy available on site. Tell us about the project
-                and we will recommend a boiler, a heat pump or a combination.
+                Heat pumps work best with radiators sized for lower water temperatures or with underfloor heating. Boilers
+                suit buildings with existing gas and standard radiators.
               </div>
             </div>
 
@@ -7497,7 +7580,7 @@
       <div class="footer-top">
         <div class="footer-brand">
           <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
-          <p>Explore our full range of innovative HVAC, fire, and security solutions with detailed specifications and
+          <p>Explore our full range of innovative HVAC solutions with detailed specifications and
             features.</p>
         </div>
 
@@ -7585,7 +7668,7 @@
           <select id="language-select" aria-label="Choose your language">
             <option value="en" selected>English</option>
             <option value="uz">O'zbekcha</option>
-            <option value="ru">Ð ÑƒÑÑÐºÐ¸Ð¹</option>
+            <option value="ru">Русский</option>
           </select>
         </div>
       </div>
@@ -7690,13 +7773,13 @@
             </svg>
             ahi@ahi-carrier.com
           </a>
-          <span class="utility-contact-link">
+          <a class="utility-contact-link" href="tel:+998907995445">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
               aria-hidden="true">
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
             </svg>
-            XX XXXXXXXX
-          </span>
+            +998907995445
+          </a>
           <div class="utility-socials">
             <a href="#" aria-label="Facebook">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -7772,8 +7855,8 @@
     <section class="v2-hero">
       <div class="v2-hero-overlay" aria-hidden="true"></div>
       <div class="v2-hero-inner">
-        <h1>Efficient Heating for a Sustainable future</h1>
-        <p>Viessmann boilers, heat pumps, solar thermal and hot water storage for homes, buildings and industry across Uzbekistan &mdash; supplied and supported by AHI Carrier.</p>
+        <h1>Viessmann Heating, Heat Pumps &amp; Boilers in Uzbekistan</h1>
+        <p>German-engineered heating, solar thermal, and hot water storage solutions for homes, commercial buildings, and industry &mdash; locally supplied and supported by AHI Carrier.</p>
         <div class="v2-hero-actions">
           <a href="#v2Heating" class="v2-btn-solid">Explore Products</a>
           <a href="#" class="v2-btn-outline">Get a Quote</a>
@@ -7803,7 +7886,7 @@
           </article>
           <article class="v2-seg-card">
             <div class="v2-seg-media">
-              <img src="assets/version-2/light commercial.png" alt="Light Commercial heating systems">
+              <img src="assets/version-2/light-commercial.png" alt="Light Commercial heating systems">
             </div>
             <div class="v2-seg-body">
               <div>
@@ -7871,7 +7954,7 @@
             <a href="#" class="v2-range-cta">Explore Catalog &rarr;</a>
           </div>
           <div class="v2-range-media">
-            <img src="assets/version-2/product range.png" alt="Product Range — Home Heating Systems">
+            <img src="assets/version-2/product-range.png" alt="Product Range — Home Heating Systems">
           </div>
         </div>
 
@@ -7889,7 +7972,7 @@
             <a href="#" class="v2-range-cta">Explore Engineering Support &rarr;</a>
           </div>
           <div class="v2-range-media">
-            <img src="assets/version-2/engineering support.png" alt="Engineering Support">
+            <img src="assets/version-2/engineering-support.png" alt="Engineering Support">
           </div>
         </div>
 
@@ -7907,7 +7990,7 @@
             <a href="#" class="v2-range-cta">Explore Catalog &rarr;</a>
           </div>
           <div class="v2-range-media">
-            <img src="assets/version-2/service and spare parts.png" alt="Services and Spare Parts">
+            <img src="assets/version-2/service-and-spare-parts.png" alt="Services and Spare Parts">
           </div>
         </div>
       </div>
@@ -7968,7 +8051,7 @@
 
           <article class="v2-cat-card">
             <div class="v2-cat-media">
-              <img src="assets/version-2/heat pumps.png" alt="Heat Pumps">
+              <img src="assets/version-2/heat-pumps.png" alt="Heat Pumps">
             </div>
             <div class="v2-cat-body">
               <h3>Heat Pumps</h3>
@@ -7986,7 +8069,7 @@
 
           <article class="v2-cat-card">
             <div class="v2-cat-media">
-              <img src="assets/version-2/solar thermal.png" alt="Solar Thermal">
+              <img src="assets/version-2/solar-thermal.png" alt="Solar Thermal">
             </div>
             <div class="v2-cat-body">
               <h3>Solar Thermal</h3>
@@ -8002,7 +8085,7 @@
 
           <article class="v2-cat-card">
             <div class="v2-cat-media">
-              <img src="assets/version-2/hot water storage.png" alt="Hot Water Storage">
+              <img src="assets/version-2/hot-water-storage.png" alt="Hot Water Storage">
             </div>
             <div class="v2-cat-body">
               <h3>Hot Water Storage</h3>
@@ -8034,7 +8117,7 @@
 
           <article class="v2-cat-card">
             <div class="v2-cat-media">
-              <img src="assets/version-2/digital services.png" alt="Digital Services">
+              <img src="assets/version-2/digital-services.png" alt="Digital Services">
             </div>
             <div class="v2-cat-body">
               <h3>Digital Services</h3>
@@ -8060,21 +8143,21 @@
         <div class="v2-partners-grid">
           <article class="v2-partner-card">
             <div class="v2-partner-logo-box">
-              <img src="assets/version-2/Viessmann-logo.svg 2.png" alt="Viessmann">
+              <img src="assets/version-2/viessmann-logo-svg-2.png" alt="Viessmann">
             </div>
             <h3>German Heating Technology</h3>
             <p>Viessmann boilers, heat pumps and controls are engineered for efficiency and long service life, from family homes to industrial plants.</p>
           </article>
           <article class="v2-partner-card">
             <div class="v2-partner-logo-box">
-              <img src="assets/version-2/carrier-logo 3 3.png" alt="Carrier">
+              <img src="assets/version-2/carrier-logo-3-3.png" alt="Carrier">
             </div>
             <h3>Your Local Partner</h3>
             <p>AHI Carrier supplies, supports and services Viessmann products, so you deal with one team from the first quote to after-sales.</p>
           </article>
           <article class="v2-partner-card">
             <div class="v2-partner-logo-box">
-              <img src="assets/version-2/Toshiba_logo.svg 2.png" alt="Toshiba">
+              <img src="assets/version-2/toshiba-logo-svg-2.png" alt="Toshiba">
             </div>
             <h3>Distributing Toshiba technologies</h3>
             <p>Toshiba's advanced heat pumps and HVAC systems deliver high efficiency, reliability and comfort for residential and commercial spaces.</p>
@@ -8118,7 +8201,7 @@
         <div class="v2-prod-grid" id="v2ProdGrid">
           <article class="v2-prod-card" data-v2-seg="residential">
             <div class="v2-prod-media">
-              <img src="assets/version-2/Vitodens 200-W (B2HF).avif" alt="Vitodens 200-W (B2HF)">
+              <img src="assets/version-2/vitodens-200-w-b2hf.avif" alt="Vitodens 200-W (B2HF)">
             </div>
             <div class="v2-prod-body">
               <span class="v2-prod-brand">VIESSMANN</span>
@@ -8130,7 +8213,7 @@
 
           <article class="v2-prod-card" data-v2-seg="light-commercial commercial">
             <div class="v2-prod-media">
-              <img src="assets/version-2/Vitocal 250-A.avif" alt="Vitocal 250-A">
+              <img src="assets/version-2/vitocal-250-a.avif" alt="Vitocal 250-A">
             </div>
             <div class="v2-prod-body">
               <span class="v2-prod-brand">VIESSMANN</span>
@@ -8142,7 +8225,7 @@
 
           <article class="v2-prod-card" data-v2-seg="residential industrial">
             <div class="v2-prod-media">
-              <img src="assets/version-2/vitocal_100-Vitocal 100-S.avif" alt="Vitocal 100-S">
+              <img src="assets/version-2/vitocal-100-vitocal-100-s.avif" alt="Vitocal 100-S">
             </div>
             <div class="v2-prod-body">
               <span class="v2-prod-brand">VIESSMANN</span>
@@ -8165,7 +8248,7 @@
               <span>Should I Choose A Boiler Or A Heat Pump?</span>
               <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
             </button>
-            <div class="v2-faq-ans"><span class="v2-faq-ans-text">It depends on your building, its insulation and the energy available on site. Tell us about the project and we will recommend a boiler, a heat pump or a combination.</span></div>
+            <div class="v2-faq-ans"><span class="v2-faq-ans-text">Heat pumps work best with radiators sized for lower water temperatures or with underfloor heating. Boilers suit buildings with existing gas and standard radiators.</span></div>
           </div>
 
           <div class="v2-faq-item">
@@ -8221,7 +8304,7 @@
         <div class="v2-footer-top">
           <div class="v2-footer-brand">
             <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
-            <p>Explore our full range of innovative HVAC, fire, and security solutions with detailed specifications and features.</p>
+            <p>Explore our full range of innovative HVAC solutions with detailed specifications and features.</p>
           </div>
           <div class="v2-footer-col">
             <h3>Get In Touch</h3>
