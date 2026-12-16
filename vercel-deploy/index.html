@@ -6,19 +6,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Viessmann heat pumps, condensing boilers, solar thermal, and hot water systems across Uzbekistan, supplied and serviced locally by AHI Carrier.">
   <title>AHI Carrier Uzbekistan &mdash; Heating &amp; HVAC Solutions</title>
-  <link rel="alternate" hreflang="en" href="/">
-  <link rel="alternate" hreflang="uz" href="/uz/">
-  <link rel="alternate" hreflang="ru" href="/ru/">
-  <link rel="alternate" hreflang="x-default" href="/">
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="gfpU7hQeZkCiQa7Eebkl0Q" async></script>
+  <link rel="alternate" hreflang="en" href="https://ahicarrier-uzb.vercel.app/">
+  <link rel="alternate" hreflang="uz" href="https://ahicarrier-uzb.vercel.app/uz/">
+  <link rel="alternate" hreflang="ru" href="https://ahicarrier-uzb.vercel.app/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://ahicarrier-uzb.vercel.app/">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Organization",
     "name": "AHI Carrier Uzbekistan",
-    "legalName": "AHIC (Republic of Uzbekistan)",
-    "url": "/",
-    "logo": "assets/ahi-carrier-logo.png",
-    "email": "Farrukh.Mansurov@ahi-carrier.com",
+    "legalName": "AHI Carrier Uzbekistan",
+    "url": "https://ahicarrier-uzb.vercel.app/",
+    "logo": "https://ahicarrier-uzb.vercel.app/assets/ahi-carrier-logo.png",
+    "email": "ahi@ahi-carrier.com",
     "telephone": "+998907995445",
     "address": {
       "@type": "PostalAddress",
@@ -34,7 +35,7 @@
     "contactPoint": {
       "@type": "ContactPoint",
       "telephone": "+998907995445",
-      "email": "Farrukh.Mansurov@ahi-carrier.com",
+      "email": "ahi@ahi-carrier.com",
       "contactType": "sales",
       "areaServed": "UZ",
       "availableLanguage": ["en", "uz", "ru"]
@@ -102,6 +103,8 @@
 
     html {
       scroll-behavior: smooth;
+      width: 100%;
+      overflow-x: clip;
     }
 
     body {
@@ -112,7 +115,9 @@
       line-height: var(--lh-body);
       color: var(--color-secondary);
       background-color: var(--color-tertiary);
-      min-width: var(--page-width);
+      width: 100%;
+      min-width: 0;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -439,6 +444,7 @@
     }
 
     .nav-links a {
+      position: relative;
       font-size: 15px;
       font-weight: 500;
       color: var(--color-secondary);
@@ -446,7 +452,21 @@
       align-items: center;
       gap: 5px;
       padding: 8px 0;
-      transition: color var(--transition);
+      transition: color var(--transition), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 2px;
+      height: 2px;
+      border-radius: 2px;
+      background-color: var(--color-primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .nav-links a svg {
@@ -456,9 +476,19 @@
 
     .nav-links a:hover svg {
       opacity: 1;
+      transform: translateY(1px);
     }
 
-    .nav-links a:hover,
+    .nav-links a:hover {
+      color: var(--color-primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
     .nav-links a.active {
       color: var(--color-primary);
       font-weight: var(--weight-semibold);
@@ -1404,6 +1434,56 @@
     /* ==========================================================================
        5. PREMIUM GERMAN HEATING SOLUTIONS + 4 STATS
        ========================================================================== */
+    .v1-stats-section {
+      background: linear-gradient(135deg, #163865 0%, #0f294a 100%);
+      color: #ffffff;
+      padding: 44px 0;
+    }
+
+    .v1-stats-section .section-header {
+      margin-bottom: 24px;
+    }
+
+    .v1-stats-section .section-header h2,
+    .v1-stats-section .stat-value {
+      color: #ffffff;
+    }
+
+    .v1-stats-section .section-header p {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .v1-stats-section .stat-label {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .v1-stats-section .stats-grid {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      gap: 16px;
+      padding-top: 4px;
+    }
+
+    .v1-stats-section .stats-grid > div {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 0;
+      border-radius: 12px;
+      padding: 20px 16px;
+      transition: transform 0.24s ease, background-color 0.24s ease;
+    }
+
+    .v1-stats-section .stats-grid > div:hover {
+      transform: translateY(-3px);
+      background-color: rgba(255, 255, 255, 0.11);
+    }
+
+    @media (max-width: 768px) {
+      .stats-desktop-br {
+        display: none;
+      }
+    }
+
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1414,7 +1494,7 @@
 
     .stat-value {
       font-family: var(--font-family);
-      font-size: 40px;
+      font-size: 30px;
       font-weight: var(--weight-semibold);
       line-height: 1.2;
       color: var(--color-primary);
@@ -2489,16 +2569,19 @@
       border: 1px solid #e2e8f0;
       border-radius: var(--control-radius);
       overflow: hidden;
-      transition: border-color var(--transition), box-shadow var(--transition);
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
     }
 
     .faq-item:hover {
       border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(22, 56, 101, 0.08);
     }
 
     .faq-item.open {
       border-color: var(--color-primary);
-      box-shadow: 0 4px 14px rgba(22, 56, 101, 0.06);
+      border-left: 3px solid var(--color-primary);
+      box-shadow: 0 10px 24px rgba(22, 56, 101, 0.1);
     }
 
     .faq-trigger {
@@ -2549,7 +2632,8 @@
 
     .faq-answer {
       display: none;
-      padding: 0 22px 18px;
+      padding: 14px 22px 18px;
+      border-top: 1px solid #e2e8f0;
       font-size: 14.5px;
       line-height: 1.6;
       color: #475569;
@@ -2558,6 +2642,7 @@
 
     .faq-item.open .faq-answer {
       display: block;
+      animation: v2FaqFade 0.24s ease both;
     }
 
     /* ==========================================================================
@@ -3875,7 +3960,7 @@
       }
 
       .stat-value {
-        font-size: 30px;
+        font-size: 26px;
       }
 
       .viessmann-showcase {
@@ -4278,6 +4363,8 @@
       font-family: var(--font-family);
       color: #0d0d0d;
       background-color: #ffffff;
+      width: 100%;
+      overflow-x: clip;
     }
 
     .v2-page p:not(.is-expanded) {
@@ -5028,7 +5115,8 @@
 
     /* V2 Stats Section */
     .v2-stats-section {
-      background-color: #f5f7fa;
+      background-color: #163865;
+      color: #ffffff;
       padding: 28px 0 24px;
     }
 
@@ -5041,7 +5129,7 @@
     .v2-stats-head h2 {
       font-size: 32px;
       font-weight: 600;
-      color: #0d0d0d;
+      color: #ffffff;
       margin: 0 0 14px;
       line-height: 1.25;
     }
@@ -5049,20 +5137,22 @@
     .v2-stats-head p {
       font-size: 15px;
       line-height: 1.6;
-      color: #475569;
+      color: rgba(255, 255, 255, 0.85);
       margin: 0;
     }
 
     .v2-stats-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      background-color: #f5f7fa;
+      max-width: 1120px;
+      margin: 0 auto;
+      background-color: transparent;
     }
 
     .v2-stat-item {
-      padding: 14px 20px;
+      padding: 18px 28px;
       text-align: center;
-      border-right: 1px solid #e2e8f0;
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .v2-stat-item:last-child {
@@ -5070,9 +5160,9 @@
     }
 
     .v2-stat-val {
-      font-size: 30px;
+      font-size: 26px;
       font-weight: 600;
-      color: #163865;
+      color: #ffffff;
       line-height: 1.15;
       margin-bottom: 6px;
       font-variant-numeric: tabular-nums;
@@ -5080,7 +5170,7 @@
 
     .v2-stat-lbl {
       font-size: 13px;
-      color: #475569;
+      color: rgba(255, 255, 255, 0.8);
     }
 
     /* V2 Explore by Category */
@@ -5240,76 +5330,197 @@
 
     .v2-partners-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 24px;
     }
 
-    .v2-partner-card {
+    .v2-viessmann-showcase {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 28px;
+      align-items: center;
       background-color: #f5f7fa;
-      border: 0;
-      border-radius: 12px;
-      padding: 34px 28px;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 28px 32px;
+      box-shadow: 0 8px 24px rgba(22, 56, 101, 0.05);
+      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+    }
+
+    .v2-viessmann-showcase:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 14px 32px rgba(22, 56, 101, 0.09);
+    }
+
+    .v2-viessmann-main {
       display: flex;
       flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding-right: 28px;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    .v2-viessmann-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 14px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .v2-partner-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(22, 56, 101, 0.08);
-    }
-
-    .v2-partner-logo-box {
-      width: 100%;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 4px;
-    }
-
-    .v2-partner-logo-box img {
-      max-height: 40px;
-      max-width: 170px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-    }
-
-    .v2-partner-logo-box img[alt="Carrier"] {
-      max-height: 62px;
-      max-width: 190px;
-    }
-
-    .v2-partner-logo-placeholder {
-      padding: 4px 10px;
-      border-radius: 4px;
-      border: 1px dashed #cbd5e1;
-      color: #64748b;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: #163865;
+      color: #ffffff;
       font-size: 11px;
       font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
-    .v2-partner-card h3 {
-      width: 100%;
-      text-align: center;
-      font-size: 16px;
+    .v2-viessmann-logo {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      margin: 4px 0 0;
+    }
+
+    .v2-viessmann-main h3 {
+      font-size: 22px;
       font-weight: 600;
       color: #0d0d0d;
       margin: 0;
     }
 
-    .v2-partner-card p {
-      width: 100%;
-      max-width: none;
-      font-size: 13px;
+    .v2-viessmann-main p {
+      font-size: 14px;
       line-height: 1.55;
       color: #475569;
-      text-align: center;
-      margin: 0 auto;
+      margin: 0;
+      max-width: 100%;
+    }
+
+    .v2-viessmann-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 6px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background-color: #163865;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .v2-viessmann-cta:hover {
+      background-color: #0f294a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(22, 56, 101, 0.24);
+    }
+
+    .v2-viessmann-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .v2-viessmann-pillar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-decoration: none;
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+
+    .v2-viessmann-pillar-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+    }
+
+    .v2-viessmann-pillar:hover {
+      transform: translateY(-2px);
+      border-color: #bfd0e6;
+      box-shadow: 0 10px 22px rgba(22, 56, 101, 0.08);
+    }
+
+    .v2-viessmann-num {
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: #eef4fb;
+      color: #163865;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.24s ease, color 0.24s ease;
+    }
+
+    .v2-viessmann-pillar:hover .v2-viessmann-num {
+      background-color: #163865;
+      color: #ffffff;
+    }
+
+    .v2-viessmann-pillar h4 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #0d0d0d;
+      margin: 0 0 2px;
+    }
+
+    .v2-viessmann-pillar p {
+      font-size: 13px;
+      line-height: 1.45;
+      color: #475569;
+      margin: 0;
+    }
+
+    .v2-viessmann-arrow {
+      flex-shrink: 0;
+      color: #94a3b8;
+      font-size: 16px;
+      font-weight: 600;
+      transition: transform 0.24s ease, color 0.24s ease;
+    }
+
+    .v2-viessmann-pillar:hover .v2-viessmann-arrow {
+      transform: translateX(4px);
+      color: #163865;
+    }
+
+    @media (max-width: 1024px) {
+      .v2-viessmann-showcase {
+        grid-template-columns: 1fr;
+        padding: 24px 22px;
+        gap: 20px;
+      }
+
+      .v2-viessmann-main {
+        padding-right: 0;
+        padding-bottom: 18px;
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .v2-viessmann-showcase {
+        padding: 20px 16px;
+        gap: 16px;
+      }
+
+      .v2-viessmann-main h3 {
+        font-size: 19px;
+      }
     }
 
     /* V2 Find Local Dealer Banner */
@@ -5571,6 +5782,7 @@
     .v2-faq-item.is-open {
       background-color: #f5f7fa;
       border-color: #cbd5e1;
+      border-left: 3px solid #163865;
     }
 
     .v2-faq-btn {
@@ -6363,7 +6575,7 @@
     }
 
     #pageVersion2 .v2-stat-item:hover {
-      background-color: #eef2f7;
+      background-color: rgba(255, 255, 255, 0.08);
     }
 
     #pageVersion2 .v2-tab-btn,
@@ -6508,7 +6720,7 @@
   <header class="main-nav">
     <div class="container">
       <a href="#" class="nav-logo">
-        <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+        <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier Uzbekistan">
       </a>
       <nav aria-label="Main navigation">
         <ul class="nav-links">
@@ -7310,12 +7522,12 @@
     <!-- ======================================================================
          5. PREMIUM GERMAN HEATING SOLUTIONS + 4 STATS
          ====================================================================== -->
-    <section class="section section-neutral">
+    <section class="section section-neutral v1-stats-section">
       <div class="container">
         <div class="section-header section-header-wide">
           <h2>Proven Heating Expertise, Backed by Global Scale</h2>
-          <p>Viessmann's German engineering expertise, backed by AHI Carrier's regional network, delivers reliable
-            heating solutions, local distribution, warranty support, and dedicated service for customers and trade
+          <p>AHI Carrier's regional network delivers reliable
+            heating solutions, local distribution, warranty support, and dedicated service for<br class="stats-desktop-br"> customers and trade
             partners across Uzbekistan.</p>
         </div>
 
@@ -7329,8 +7541,8 @@
             <div class="stat-label">Countries served</div>
           </div>
           <div>
-            <div class="stat-value">131</div>
-            <div class="stat-label">Products in catalogue</div>
+            <div class="stat-value">75+</div>
+            <div class="stat-label">Brand partners</div>
           </div>
           <div>
             <div class="stat-value">15K+</div>
@@ -7497,6 +7709,21 @@
                 office directly for sizing and pricing.
               </div>
             </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What Does A Heat Pump Cost In Uzbekistan?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </button>
+              <div class="faq-answer">
+                Pricing depends on heating capacity (kW), building insulation, and whether you need a mono-block unit or
+                integrated hot water cylinder. Request a quote with your floor area for an exact Uzbekistan estimate.
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -7529,7 +7756,7 @@
               <h3>Need help choosing?</h3>
               <p>Tell us your building needs&mdash;our specialists will match the right Viessmann product for your plan.</p>
               <div class="svc-actions">
-                <a href="tel:+998XXXXXXXX" class="svc-text-link">Call us &rarr;</a>
+                <a href="tel:+998907995445" class="svc-text-link">Call us &rarr;</a>
               </div>
             </article>
 
@@ -7547,7 +7774,7 @@
               <p>Connect with certified Viessmann installers and dealers across Uzbekistan for local supply and setup.</p>
               <div class="svc-actions">
                 <!-- Placeholder UZ tel: link per D-003; replace with client phone -->
-                <a href="tel:+998XXXXXXXX" class="svc-text-link" id="findDealersBtn">Contact dealer &rarr;</a>
+                <a href="tel:+998907995445" class="svc-text-link" id="findDealersBtn">Contact dealer &rarr;</a>
               </div>
             </article>
 
@@ -7579,7 +7806,7 @@
     <div class="container">
       <div class="footer-top">
         <div class="footer-brand">
-          <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+          <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier Uzbekistan">
           <p>Explore our full range of innovative HVAC solutions with detailed specifications and
             features.</p>
         </div>
@@ -7587,7 +7814,7 @@
         <div class="footer-col">
           <h3>Get In Touch</h3>
           <ul class="footer-links">
-            <li><a href="mailto:Farrukh.Mansurov@ahi-carrier.com">Farrukh.Mansurov@ahi-carrier.com</a></li>
+            <li><a href="mailto:ahi@ahi-carrier.com">ahi@ahi-carrier.com</a></li>
             <li><a href="tel:+998907995445">+998907995445</a></li>
           </ul>
         </div>
@@ -7604,7 +7831,7 @@
         <div class="footer-col">
           <h3>Headquarters</h3>
           <ul class="footer-links">
-            <li>AHIC (Republic of Uzbekistan)</li>
+            <li>AHI Carrier Uzbekistan</li>
             <li>Salar Buyi Street, 7</li>
             <li>100052 Tashkent / Uzbekistan</li>
             <li><a href="#" class="underline-link">Locate our Regional Offices</a></li>
@@ -7674,7 +7901,7 @@
       </div>
 
       <div class="footer-bottom">
-        <span>All Rights Reserved &middot; A Carrier Company &copy; 2026</span>
+        <span>All Rights Reserved &middot; AHI Carrier Company &copy; 2026</span>
         <div class="footer-legal">
           <a href="#">Privacy Policy</a>
           <span>|</span>
@@ -7705,7 +7932,7 @@
 
     <div class="chatbot-row">
       <div class="chat-bubble" id="chatBubble" role="dialog" aria-label="Chat greeting">
-        <img class="chat-bubble-logo" src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+        <img class="chat-bubble-logo" src="assets/ahi-carrier-logo.png" alt="AHI Carrier Uzbekistan">
         <span class="chat-bubble-text">Hi there! Have a question? Chat with us here.</span>
         <button type="button" class="chat-bubble-close" id="chatBubbleClose" aria-label="Close chat message">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
@@ -7805,7 +8032,7 @@
     <header class="main-nav" id="v2MainNav">
       <div class="container">
         <a href="#" class="nav-logo">
-          <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+          <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier Uzbekistan">
         </a>
         <nav aria-label="Version 2 primary navigation">
           <ul class="nav-links">
@@ -7996,12 +8223,12 @@
       </div>
     </section>
 
-    <!-- 6. PREMIUM GERMAN HEATING SOLUTIONS & STATS -->
+    <!-- 6. PROVEN HEATING EXPERTISE & STATS -->
     <section class="v2-stats-section">
       <div class="v2-container">
         <div class="v2-stats-head">
           <h2>Proven Heating Expertise, Backed by Global Scale</h2>
-          <p>Viessmann's German engineering expertise, backed by AHI Carrier's regional network, delivers reliable heating solutions, local distribution, warranty support, and dedicated service for customers and trade partners across Uzbekistan.</p>
+          <p>AHI Carrier's regional network delivers reliable heating solutions, local distribution, warranty support, and dedicated service for customers and trade partners across Uzbekistan.</p>
         </div>
         <div class="v2-stats-grid">
           <div class="v2-stat-item">
@@ -8013,8 +8240,8 @@
             <div class="v2-stat-lbl">Countries served</div>
           </div>
           <div class="v2-stat-item">
-            <div class="v2-stat-val">131</div>
-            <div class="v2-stat-lbl">Products in catalogue</div>
+            <div class="v2-stat-val">75+</div>
+            <div class="v2-stat-lbl">Brand partners</div>
           </div>
           <div class="v2-stat-item">
             <div class="v2-stat-val">15K+</div>
@@ -8133,34 +8360,50 @@
       </div>
     </section>
 
-    <!-- 8. BACKED BY THE WORLD'S BEST -->
+    <!-- 8. AUTHORIZED VIESSMANN PARTNER -->
     <section class="v2-partners-section">
       <div class="v2-container">
         <div class="v2-partners-head">
-          <h2>Backed by the World's Best</h2>
-          <p>World-leading Viessmann and Toshiba technology, locally delivered and supported in Uzbekistan by AHI Carrier.</p>
+          <h2>Authorized Viessmann Partner</h2>
+          <p>Viessmann is an authorized partner of AHI Carrier Uzbekistan, bringing German-engineered heating technology to homes, commercial buildings, and industry.</p>
         </div>
         <div class="v2-partners-grid">
-          <article class="v2-partner-card">
-            <div class="v2-partner-logo-box">
-              <img src="assets/version-2/viessmann-logo-svg-2.png" alt="Viessmann">
+          <article class="v2-viessmann-showcase v2-reveal-item">
+            <div class="v2-viessmann-main">
+              <img class="v2-viessmann-logo" src="assets/version-2/viessmann-logo-svg-2.png" alt="Viessmann">
+              <h3>German Heating Engineering</h3>
+              <p>Viessmann boilers, heat pumps, solar thermal, and controls are engineered for reliable performance across homes, commercial buildings, and industry.</p>
+              <a href="#v2Categories" class="v2-viessmann-cta">Explore Viessmann Systems &rarr;</a>
             </div>
-            <h3>German Heating Technology</h3>
-            <p>Viessmann boilers, heat pumps and controls are engineered for efficiency and long service life, from family homes to industrial plants.</p>
-          </article>
-          <article class="v2-partner-card">
-            <div class="v2-partner-logo-box">
-              <img src="assets/version-2/carrier-logo-3-3.png" alt="Carrier">
+            <div class="v2-viessmann-pillars">
+              <a href="#v2Categories" class="v2-viessmann-pillar">
+                <div class="v2-viessmann-pillar-left">
+                  <span class="v2-viessmann-num">01</span>
+                  <div>
+                    <h4>Viessmann Boilers</h4>
+                    <p>Wall-hung, floor-standing, and industrial boiler systems.</p>
+                  </div>
+                </div>
+              </a>
+              <a href="#v2Categories" class="v2-viessmann-pillar">
+                <div class="v2-viessmann-pillar-left">
+                  <span class="v2-viessmann-num">02</span>
+                  <div>
+                    <h4>Viessmann Heat Pumps</h4>
+                    <p>DHW, air-to-water split and monoblock, and ground-source units.</p>
+                  </div>
+                </div>
+              </a>
+              <a href="#v2Categories" class="v2-viessmann-pillar">
+                <div class="v2-viessmann-pillar-left">
+                  <span class="v2-viessmann-num">03</span>
+                  <div>
+                    <h4>Solar Thermal, Storage &amp; Controls</h4>
+                    <p>Solar thermal, hot water storage, controls, accessories, and digital services.</p>
+                  </div>
+                </div>
+              </a>
             </div>
-            <h3>Your Local Partner</h3>
-            <p>AHI Carrier supplies, supports and services Viessmann products, so you deal with one team from the first quote to after-sales.</p>
-          </article>
-          <article class="v2-partner-card">
-            <div class="v2-partner-logo-box">
-              <img src="assets/version-2/toshiba-logo-svg-2.png" alt="Toshiba">
-            </div>
-            <h3>Distributing Toshiba technologies</h3>
-            <p>Toshiba's advanced heat pumps and HVAC systems deliver high efficiency, reliability and comfort for residential and commercial spaces.</p>
           </article>
         </div>
       </div>
@@ -8282,6 +8525,14 @@
             </button>
             <div class="v2-faq-ans"><span class="v2-faq-ans-text">Use the Send Enquiry or Get a Quote button to share your project requirements, or contact our Tashkent office directly for sizing and pricing.</span></div>
           </div>
+
+          <div class="v2-faq-item">
+            <button type="button" class="v2-faq-btn" aria-expanded="false">
+              <span>What Does A Heat Pump Cost In Uzbekistan?</span>
+              <svg class="v2-faq-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="v2-faq-ans"><span class="v2-faq-ans-text">Pricing depends on heating capacity (kW), building insulation, and whether you need a mono-block unit or integrated hot water cylinder. Request a quote with your floor area for an exact Uzbekistan estimate.</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -8303,19 +8554,19 @@
       <div class="v2-container">
         <div class="v2-footer-top">
           <div class="v2-footer-brand">
-            <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier">
+            <img src="assets/ahi-carrier-logo.png" alt="AHI Carrier Uzbekistan">
             <p>Explore our full range of innovative HVAC solutions with detailed specifications and features.</p>
           </div>
           <div class="v2-footer-col">
             <h3>Get In Touch</h3>
             <ul class="v2-footer-links">
               <li>
-                <a href="mailto:Farrukh.Mansurov@ahi-carrier.com" class="v2-footer-icon-link">
+                <a href="mailto:ahi@ahi-carrier.com" class="v2-footer-icon-link">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0d0d0d" stroke-width="1.8" aria-hidden="true">
                     <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                     <path d="M3 7l9 6 9-6"></path>
                   </svg>
-                  <span class="v2-footer-underline">Farrukh.Mansurov@ahi-carrier.com</span>
+                  <span class="v2-footer-underline">ahi@ahi-carrier.com</span>
                 </a>
               </li>
               <li>
@@ -8354,7 +8605,7 @@
           <div class="v2-footer-col">
             <h3>Headquarters</h3>
             <ul class="v2-footer-links">
-              <li>AHIC (Republic of Uzbekistan)</li>
+              <li>AHI Carrier Uzbekistan</li>
               <li>Salar Buyi Street, 7<br>100052 Tashkent / Uzbekistan</li>
               <li><a href="#" class="v2-footer-office-link">Locate our Regional Offices</a></li>
             </ul>
@@ -8384,8 +8635,6 @@
             <h3>Technology Partners</h3>
             <ul class="v2-footer-links">
               <li><a href="#">Viessmann</a></li>
-              <li><a href="#">Carrier</a></li>
-              <li><a href="#">Toshiba</a></li>
             </ul>
           </div>
           <div class="v2-footer-col">
@@ -8416,7 +8665,7 @@
         </div>
 
         <div class="v2-footer-bottom">
-          <span>All Rights Reserved &middot; A Carrier Company &copy; 2026</span>
+          <span>All Rights Reserved &middot; AHI Carrier Company &copy; 2026</span>
           <div class="v2-footer-legal">
             <a href="#">Privacy Policy</a>
             <span>|</span>

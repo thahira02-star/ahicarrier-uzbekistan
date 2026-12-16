@@ -1338,7 +1338,7 @@ faqItems.forEach((item) => {
       'Tailored Ranges For Every Environment': 'Har bir muhit uchun moslashtirilgan tizimlar',
       'Proven Heating Expertise, Backed by Global Scale': 'Global tajribaga tayangan ishonchli isitish yechimlari',
       'Explore by Category': 'Kategoriyalar bo‘yicha ko‘rish',
-      "Backed by the World's Best": 'Jahon yetakchilari tomonidan qo‘llab-quvvatlanadi',
+      'Authorized Viessmann Partner': 'Rasmiy Viessmann hamkori',
       'Find a Local Dealer in Uzbekistan': 'O‘zbekistondagi rasmiy dilerlarni toping',
       'Find a Local Dealer': 'Rasmiy diler topish',
       'Popular Products': 'Ommabop mahsulotlar',
@@ -1354,7 +1354,7 @@ faqItems.forEach((item) => {
       // Stats Labels
       'Years in market': 'Bozordagi tajriba',
       'Countries served': 'Xizmat ko‘rsatiladigan davlatlar',
-      'Products in catalogue': 'Katalogdagi mahsulotlar',
+      'Brand partners': 'Brend hamkorlar',
       'Customers supported': 'Mamnun mijozlar',
 
       // Tabs & Pills
@@ -1375,6 +1375,8 @@ faqItems.forEach((item) => {
       'Can I Get Spare Parts And Service?': 'Ehtiyot qismlar va servis xizmatini olsam bo‘ladimi?',
       'Are All Models In Stock?': 'Barcha modellar omborda mavjudmi?',
       'How Do I Get A Quote?': 'Narx taklifini qanday olishim mumkin?',
+      'What Does A Heat Pump Cost In Uzbekistan?': 'O‘zbekistonda issiqlik nasosi narxi qancha turadi?',
+      'Pricing depends on heating capacity (kW), building insulation, and whether you need a mono-block unit or integrated hot water cylinder. Request a quote with your floor area for an exact Uzbekistan estimate.': 'Narx isitish quvvati (kVt), bino issiqlik izolyatsiyasi va monoblok yoki o‘rnatilgan issiq suv bakli model tanlanishiga bog‘liq. O‘zbekiston bo‘yicha aniq hisob-kitob uchun maydoningizni ko‘rsatib so‘rov yuboring.',
 
       // Footer
       'Get In Touch': 'Bog‘lanish',
@@ -1419,7 +1421,7 @@ faqItems.forEach((item) => {
       'Tailored Ranges For Every Environment': 'Линейки оборудования для любых задач',
       'Proven Heating Expertise, Backed by Global Scale': 'Проверенная экспертиза в отоплении и глобальный масштаб',
       'Explore by Category': 'Выбор по категориям',
-      "Backed by the World's Best": 'При поддержке мировых лидеров',
+      'Authorized Viessmann Partner': 'Официальный партнёр Viessmann',
       'Find a Local Dealer in Uzbekistan': 'Найдите официального дилера в Узбекистане',
       'Find a Local Dealer': 'Найти дилера',
       'Popular Products': 'Популярные модели',
@@ -1435,7 +1437,7 @@ faqItems.forEach((item) => {
       // Stats Labels
       'Years in market': 'Лет на рынке',
       'Countries served': 'Стран присутствия',
-      'Products in catalogue': 'Моделей в каталоге',
+      'Brand partners': 'Бренд-партнёры',
       'Customers supported': 'Довольных клиентов',
 
       // Tabs & Pills
@@ -1456,6 +1458,8 @@ faqItems.forEach((item) => {
       'Can I Get Spare Parts And Service?': 'Доступны ли оригинальные запчасти и сервис?',
       'Are All Models In Stock?': 'Все ли модели есть в наличии?',
       'How Do I Get A Quote?': 'Как получить коммерческое предложение?',
+      'What Does A Heat Pump Cost In Uzbekistan?': 'Сколько стоит тепловой насос в Узбекистане?',
+      'Pricing depends on heating capacity (kW), building insulation, and whether you need a mono-block unit or integrated hot water cylinder. Request a quote with your floor area for an exact Uzbekistan estimate.': 'Стоимость зависит от тепловой мощности (кВт), утепления здания и выбора моноблочной модели или системы со встроенным бойлером. Отправьте запрос с площадью объекта для точного расчёта по Узбекистану.',
 
       // Footer
       'Get In Touch': 'Контакты',
